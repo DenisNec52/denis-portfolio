@@ -3,3 +3,13 @@ dist
 
 .vercel
 .env*
+
+# aggiunto per backup 2026-11-14
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.p12
+node_modules/
