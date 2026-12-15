@@ -140,7 +140,7 @@ export const journey: JourneyPhase[] = [
         stack: ["Python", "FastAPI", "yt-dlp", "Docker"],
         // Repo privato per ora: togli il commento quando torna pubblico.
         // repoUrl: "https://github.com/DenisNec52/Youtube-downloader",
-        liveUrl: "https://youtube-downloader-snowy-omega.vercel.app",
+        // liveUrl: "https://youtube-downloader-snowy-omega.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
       },
       fromProfile("Gestione Spese Personali", "set 2026"),
       {
