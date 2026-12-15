@@ -97,7 +97,7 @@ export const profile: Profile = {
       stack: ["React", "Vite", "Tailwind", "Zustand", "React Query", "Node.js", "Express", "MongoDB"],
       // Repo privato per ora: togli il commento quando torna pubblico.
       // repoUrl: "https://github.com/DenisNec52/warehouse-manager",
-      liveUrl: "https://warehouse-manager-ruby.vercel.app",
+      // liveUrl: "https://warehouse-manager-ruby.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
     },
     {
       slug: "gestione-spese",
@@ -124,7 +124,7 @@ export const profile: Profile = {
       stack: ["React", "React Bootstrap", "Node.js", "Express", "MongoDB", "JWT"],
       // Repo privato per ora: togli il commento quando torna pubblico.
       // repoUrl: "https://github.com/DenisNec52/todo-app",
-      liveUrl: "https://todo-app-six-rho-53.vercel.app",
+      // liveUrl: "https://todo-app-six-rho-53.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
     },
   ],
 };
