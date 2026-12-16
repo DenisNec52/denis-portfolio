@@ -111,7 +111,9 @@ export const profile: Profile = {
       stack: ["React", "TypeScript", "React Query", "Tailwind", "Express 5", "PostgreSQL", "Drizzle", "OpenAPI", "Docker"],
       // Repo privato per ora: togli il commento quando torna pubblico.
       // repoUrl: "https://github.com/DenisNec52/money-tracker",
-      liveUrl: "https://money-tracker-eight-delta.vercel.app",
+      // Link tolto il 16/12/2026: l'app ha dati personali. Quando la modalità demo
+      // (dati finti) è online, mettere qui il link alla demo.
+      // liveUrl: "https://money-tracker-eight-delta.vercel.app",
     },
     {
       slug: "todo-app",
