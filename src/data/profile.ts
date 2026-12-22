@@ -90,6 +90,7 @@ export const profile: Profile = {
   projects: [
     {
       slug: "vetrine-di-quartiere",
+      liveUrl: "https://macelleria-vetrine-web.vercel.app/negozio/macelleria-demo",
       name: "Vetrine di quartiere",
       summary: "Piattaforma multi-negozio per le attività locali: vetrina online, ordini per il ritiro e pannello del negoziante.",
       highlights: [
