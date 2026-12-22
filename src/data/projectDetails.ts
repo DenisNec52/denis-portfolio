@@ -18,8 +18,8 @@ export const projectDetails: ProjectDetail[] = [
     slug: "vetrine-di-quartiere",
     period: "Ottobre 2026 — oggi",
     intro: [
-      "Piattaforma pensata per macellerie, panetterie e altri negozi di quartiere che vogliono mostrare prodotti, orari e offerte senza gestire un sito complicato.",
-      "Un solo progetto serve più negozi: ognuno ha la propria pagina pubblica e la propria area riservata.",
+      "Progetto personale: una piattaforma pensata per macellerie, panetterie e altri negozi di quartiere che vogliono mostrare prodotti, orari e offerte senza gestire un sito complicato.",
+      "La stessa applicazione può servire più negozi: ognuno ha la propria pagina pubblica e la propria area riservata.",
     ],
     features: [
       "Catalogo, orari, chiusure, offerte e guide gestiti dal pannello",
@@ -44,7 +44,7 @@ export const projectDetails: ProjectDetail[] = [
     slug: "prenotazioni",
     period: "Dicembre 2026",
     intro: [
-      "App completa per le prenotazioni online: il cliente sceglie servizi, persona e orario, il titolare gestisce agenda, clienti e contenuti del sito.",
+      "Progetto personale per le prenotazioni online: il cliente sceglie servizi, persona e orario, il titolare gestisce agenda, clienti e contenuti del sito.",
       "L'ho sviluppata dirigendo agenti AI: ho definito la specifica, diviso il lavoro tra API e sito e controllato il risultato dal vivo e con i test.",
     ],
     features: [
@@ -70,7 +70,7 @@ export const projectDetails: ProjectDetail[] = [
     slug: "gestionale-scuola-ballo",
     period: "2025 — dicembre 2026",
     intro: [
-      "Gestionale per una scuola di ballo: soci, presenze, compleanni, certificati medici e rinnovi dei corsi.",
+      "Progetto personale pensato per una scuola di ballo: soci, presenze, compleanni, certificati medici e rinnovi dei corsi.",
       "È nato in Python con Flask ed è stato riscritto in Rust come programma con finestra propria.",
     ],
     features: [
