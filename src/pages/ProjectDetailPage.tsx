@@ -38,7 +38,7 @@ export default function ProjectDetailPage() {
 
   if (!project || !detail) return <NotFoundPage />;
 
-  const others = profile.projects.filter((p) => p.slug !== slug);
+  const others = profile.projects.filter((p) => p.slug !== slug).slice(0, 4);
 
   return (
     <article className="min-h-screen px-6 py-16 md:px-12">

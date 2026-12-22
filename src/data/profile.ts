@@ -45,11 +45,12 @@ export const profile: Profile = {
   name: "Denis Alexandru Necula",
   shortName: "Denis",
   role: "Full-Stack Developer",
-  roles: ["Full-Stack Developer", "React & TypeScript", "Node.js & Express", "Ex saldatore TIG"],
+  roles: ["Full-Stack Developer", "React & TypeScript", "Node.js & Express", "C# e Rust", "Sviluppo con agenti AI"],
   tagline: "Dalla saldatura di precisione al codice: stessa cura per i dettagli, nuovi strumenti.",
   about: [
-    "Ho lavorato per anni come saldatore TIG, un mestiere dove un errore di un millimetro si vede e non si nasconde. Ho portato quella precisione nello sviluppo software.",
-    "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy containerizzato.",
+    "Lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
+    "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy.",
+    "Nel 2026 ho aggiunto app desktop in C# e Rust e un metodo di lavoro con agenti AI: scrivo le specifiche, divido i compiti tra modelli cloud e locali, controllo il codice e lo faccio passare dai test.",
   ],
   location: "Torino, Italia",
   // TODO(Denis): email pubblica e profilo LinkedIn
@@ -60,7 +61,9 @@ export const profile: Profile = {
     { area: "Frontend", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Query"] },
     { area: "Backend", items: ["Node.js", "Express.js", "REST API", "JWT + httpOnly cookies", "RBAC"] },
     { area: "Database", items: ["MongoDB", "Mongoose", "PostgreSQL", "Drizzle ORM"] },
-    { area: "DevOps", items: ["Docker", "Vercel", "Render", "Git & GitHub"] },
+    { area: "DevOps", items: ["Docker", "Vercel", "Render", "GitHub Actions", "Git & GitHub"] },
+    { area: "Desktop", items: ["C#", "WPF", "Rust", "egui", "SQLite", "PowerShell"] },
+    { area: "Agenti AI", items: ["Claude Code", "Codex", "Gemini", "Ollama", "Brief e specifiche", "Benchmark dei modelli"] },
   ],
   education: [
     {
@@ -73,18 +76,86 @@ export const profile: Profile = {
   experience: [
     {
       period: "2024 — oggi",
-      title: "Full-Stack Developer",
+      title: "Sviluppo software, progetti personali",
       description:
-        "Sviluppo di applicazioni web complete: gestionale di magazzino con ruoli utente, app con autenticazione JWT, gestione spese con PostgreSQL.",
+        "Applicazioni web complete e programmi desktop: vetrine per negozi, prenotazioni, gestionali, app in C# e Rust.",
     },
     {
-      period: "Prima del 2024",
-      title: "Saldatore TIG",
+      period: "2023 — oggi",
+      title: "Saldatore e carpentiere",
       description:
-        "Saldatura di precisione su acciaio e alluminio. Lettura di disegni tecnici, controllo qualità, rispetto di tolleranze strette.",
+        "Riscaldatori elettrici industriali e carpenteria pesante. Saldature a tenuta di pressione, lettura di disegni tecnici, collaudi.",
     },
   ],
   projects: [
+    {
+      slug: "vetrine-di-quartiere",
+      name: "Vetrine di quartiere",
+      summary: "Piattaforma multi-negozio per le attività locali: vetrina online, ordini per il ritiro e pannello del negoziante.",
+      highlights: [
+        "Ordini telefonici e online con quote giornaliere aggiornate in transazione",
+        "Pannelli separati per amministratore e proprietario, ognuno vede solo il proprio negozio",
+        "SEO con sitemap, dati strutturati e statistiche senza cookie",
+      ],
+      stack: ["React", "TypeScript", "Tailwind", "Node.js", "Express 5", "MongoDB", "Zod"],
+    },
+    {
+      slug: "prenotazioni",
+      name: "Prenotazioni",
+      summary: "App per prenotare appuntamenti da saloni e barbieri, con agenda e gestione per il titolare.",
+      highlights: [
+        "Prenotazione guidata con più servizi nello stesso appuntamento",
+        "Agenda, listino, orari e grafica modificabili dal titolare",
+        "Notifiche push, password argon2 e limiti sui tentativi di accesso",
+      ],
+      stack: ["React", "TypeScript", "Tailwind", "Express 5", "MongoDB", "Zod", "Web Push"],
+      liveUrl: "https://prenotazioni-salone.vercel.app",
+    },
+    {
+      slug: "gestionale-scuola-ballo",
+      name: "Gestionale scuola di ballo",
+      summary: "Programma Windows in Rust per soci, presenze e scadenze, con una demo web a dati inventati.",
+      highlights: [
+        "App nativa senza server né porte aperte, dati in SQLite",
+        "Import da Excel, esportazione CSV e copia di sicurezza giornaliera",
+        "Demo web in React con soci inventati, salvati solo nel browser",
+      ],
+      stack: ["Rust", "egui", "SQLite", "React", "Vite", "Tailwind"],
+      liveUrl: "https://jds-gestionale-demo.vercel.app",
+    },
+    {
+      slug: "winforge",
+      name: "WinForge",
+      summary: "App desktop per Windows 11 che riunisce prestazioni, profili di gioco e personalizzazione.",
+      highlights: [
+        "Ottimizzazioni reversibili, con punto di ripristino",
+        "Rilevamento dell'hardware e controllo dei driver via WMI",
+        "Autotest integrato: 96 controlli superati, 0 errori",
+      ],
+      stack: ["C#", "WPF", ".NET Framework 4.8", "PowerShell", "WMI"],
+    },
+    {
+      slug: "pulsedeck",
+      name: "PulseDeck",
+      summary: "App DJ nativa per Windows con due deck, mixer, effetti e analisi dei brani.",
+      highlights: [
+        "Rilevamento di BPM e tonalità, sync e keylock",
+        "Libreria SQLite, registrazione WAV e controller MIDI",
+        "91 test automatici",
+      ],
+      stack: ["Rust", "egui", "cpal", "Symphonia", "SQLite", "MIDI"],
+    },
+    {
+      slug: "orchestrazione-agenti-ai",
+      name: "Orchestrazione di agenti AI",
+      summary: "Regole e script per far collaborare modelli cloud e locali sullo stesso lavoro, scegliendo in base ai risultati.",
+      highlights: [
+        "Benchmark con verifica automatica per assegnare i compiti ai modelli",
+        "Modelli locali con Ollama, test e nuovo tentativo automatici",
+        "Controllo dei limiti d'uso e brief in formato fisso",
+      ],
+      stack: ["Node.js", "Claude Code", "Gemini", "Codex", "Ollama"],
+    },
     {
       slug: "warehouse-pro",
       name: "Warehouse Pro",

@@ -13,11 +13,11 @@ export default function Projects({ variant }: { variant: "home" | "page" }) {
         <SectionTitle>{isHome ? "Progetti in evidenza" : "Progetti"}</SectionTitle>
         {!isHome && (
           <p className="-mt-6 mb-12 max-w-3xl text-lg text-text-soft">
-            I progetti più completi, tutti online e provabili dal vivo. Apri i dettagli per stack, funzionalità e cosa ho imparato.
+            I progetti più completi. Quelli con il link si provano dal vivo; negli altri trovi stack, funzionalità e cosa ho imparato.
           </p>
         )}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {profile.projects.map((project) => (
+          {(isHome ? profile.projects.slice(0, 6) : profile.projects).map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>

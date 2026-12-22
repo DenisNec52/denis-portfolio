@@ -143,6 +143,7 @@ export const journey: JourneyPhase[] = [
         // liveUrl: "https://youtube-downloader-snowy-omega.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
       },
       fromProfile("Gestione Spese Personali", "set 2026"),
+      fromProfile("Vetrine di quartiere", "ott 2026 — oggi"),
       {
         kind: "compact",
         name: "Questo portfolio",
@@ -151,6 +152,19 @@ export const journey: JourneyPhase[] = [
         summary: "Tema colore intercambiabile, modalità scura e contenuti in un file dati tipizzato",
         repoUrl: "https://github.com/DenisNec52/denis-portfolio",
       },
+    ],
+  },
+  {
+    id: "agenti-desktop",
+    period: "Dicembre 2026",
+    title: "App desktop e sviluppo con agenti AI",
+    learned: "Specifiche verificabili, lavoro diviso tra più modelli, controllo delle modifiche e test automatici; C# e Rust per i programmi Windows.",
+    entries: [
+      fromProfile("Prenotazioni", "dic 2026"),
+      fromProfile("Gestionale scuola di ballo", "riscritto in Rust, dic 2026"),
+      fromProfile("WinForge", "dic 2026 — oggi"),
+      fromProfile("PulseDeck", "dic 2026"),
+      fromProfile("Orchestrazione di agenti AI", "dic 2026 — oggi"),
     ],
   },
 ];
