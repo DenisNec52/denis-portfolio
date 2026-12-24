@@ -1,5 +1,6 @@
 import { Briefcase, GraduationCap, MapPin, type LucideIcon } from "lucide-react";
 import { profile, type TimelineItem } from "../data/profile";
+import Method from "./Method";
 import SectionTitle from "./SectionTitle";
 
 function Timeline({ title, icon: Icon, items }: { title: string; icon: LucideIcon; items: TimelineItem[] }) {
@@ -36,7 +37,9 @@ export default function About() {
           <MapPin className="h-5 w-5 text-skin-text" /> {profile.location}
         </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <Method variant="about" />
+
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
           {profile.skills.map((group) => (
             <div key={group.area} className="rounded-2xl bg-bg-card p-6 shadow-sm">
               <h2 className="mb-4 font-semibold text-skin-text">{group.area}</h2>

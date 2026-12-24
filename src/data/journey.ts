@@ -133,7 +133,7 @@ export const journey: JourneyPhase[] = [
         kind: "card",
         name: "YTGrabber",
         period: "ago 2026",
-        summary: "Programma per PC che scarica video e audio dai siti supportati da yt-dlp.",
+        summary: "Programma per PC che scarica video e audio dai siti supportati da yt-dlp. Sostituito da Media Downloader.",
         highlights: [
           "Backend FastAPI che usa yt-dlp e ffmpeg",
           "Versione desktop con pywebview",
@@ -143,7 +143,8 @@ export const journey: JourneyPhase[] = [
         repoPrivate: true,
         // Niente link alla pagina Vercel: senza l'app sul PC non fa nulla.
       },
-      fromProfile("Gestione Spese Personali", "set 2026"),
+      fromProfile("Gestione Spese Personali", "set 2026 — oggi"),
+      fromProfile("Quiz Studio", "ott 2026 — oggi"),
       fromProfile("Vetrine di quartiere", "ott 2026 — oggi"),
       {
         kind: "compact",
@@ -158,13 +159,31 @@ export const journey: JourneyPhase[] = [
   {
     id: "agenti-desktop",
     period: "Dicembre 2026",
-    title: "App desktop e sviluppo con agenti AI",
+    title: "App native e sviluppo con agenti AI",
     learned: "Specifiche verificabili, lavoro diviso tra più modelli, controllo delle modifiche e test automatici; C# e Rust per i programmi Windows.",
     entries: [
       fromProfile("Prenotazioni", "dic 2026"),
       fromProfile("Gestionale scuola di ballo", "riscritto in Rust, dic 2026"),
       fromProfile("WinForge", "dic 2026 — oggi"),
       fromProfile("PulseDeck", "dic 2026"),
+      fromProfile("Foto Visualizer", "dic 2026"),
+      fromProfile("Anime Hub", "dic 2026"),
+      {
+        kind: "card",
+        name: "Media Downloader",
+        period: "dic 2026",
+        summary: "Programma Windows leggero che scarica video, audio e playlist con yt-dlp.",
+        highlights: [
+          "Motore in C e interfaccia React in una finestra WebView2",
+          "Più download in parallelo, con libreria e lettore integrati",
+          "Verifica dell'impronta SHA-256 di yt-dlp dopo lo scaricamento",
+        ],
+        stack: ["C", "WebView2", "React", "TypeScript"],
+      },
+      { kind: "compact", name: "Warehouse Pro per Android", period: "nov 2026 — oggi", stack: ["Kotlin", "Jetpack Compose"], summary: "App nativa per Warehouse Pro: magazzino, Andon Board e bolle in PDF" },
+      { kind: "compact", name: "Pannello audio", period: "nov 2026 — oggi", stack: ["Electron", "React", "PowerShell"], summary: "Volume, mixer per applicazione ed equalizzatore per Windows, tramite Equalizer APO" },
+      { kind: "compact", name: "Allenatore Chat", period: "dic 2026", stack: ["Node.js", "Ollama"], summary: "Conversazioni di prova con personaggi interpretati da un modello locale e consigli di un coach" },
+      { kind: "compact", name: "Trova negozi", period: "dic 2026", stack: ["Node.js", "OpenStreetMap"], summary: "Cerca le attività senza un sito indicato e prepara una pagina di anteprima" },
       fromProfile("Orchestrazione di agenti AI", "dic 2026 — oggi"),
     ],
   },

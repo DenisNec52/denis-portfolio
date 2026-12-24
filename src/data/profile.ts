@@ -13,6 +13,11 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface MethodStep {
+  title: string;
+  description: string;
+}
+
 export interface Project {
   /** Usato nell'URL della pagina di dettaglio: /progetti/:slug */
   slug: string;
@@ -39,6 +44,8 @@ export interface Profile {
   email?: string;
   github?: string;
   linkedin?: string;
+  methodIntro: string;
+  method: MethodStep[];
   skills: SkillGroup[];
   education: TimelineItem[];
   experience: TimelineItem[];
@@ -54,19 +61,47 @@ export const profile: Profile = {
   about: [
     "Lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
     "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy.",
-    "Nel 2026 ho aggiunto app desktop in C# e Rust e un metodo di lavoro con agenti AI: scrivo le specifiche, divido i compiti tra modelli cloud e locali, controllo il codice e lo faccio passare dai test.",
+    "Nel 2026 ho aggiunto app desktop in C# e Rust, un'app Android in Kotlin e un metodo di lavoro con agenti AI: scrivo le specifiche, divido i compiti tra modelli cloud e locali, controllo il codice e lo faccio passare dai test.",
   ],
   location: "Torino, Italia",
   // TODO(Denis): email pubblica e profilo LinkedIn
   email: undefined,
   github: "https://github.com/DenisNec52",
   linkedin: undefined,
+  methodIntro:
+    "In officina un pezzo si consegna dopo il collaudo. Con il software faccio lo stesso: prima il disegno, poi il lavoro, poi la verifica.",
+  method: [
+    {
+      title: "Prima la specifica",
+      description: "Scrivo obiettivo, file coinvolti, criteri di accettazione e comando di test prima di toccare il codice.",
+    },
+    {
+      title: "Dirigo gli agenti AI",
+      description: "Divido il lavoro tra modelli cloud e locali, scelti con benchmark sui miei compiti. Le decisioni restano mie.",
+    },
+    {
+      title: "Contano le prove",
+      description: "Un \"fatto\" non basta: controllo le modifiche e faccio passare tipi, build e test automatici.",
+    },
+    {
+      title: "Pubblico con una via di ritorno",
+      description: "Le modifiche nascono in un ramo separato e, prima di unirle, salvo una copia della versione precedente.",
+    },
+    {
+      title: "Sicurezza e dati",
+      description: "Tengo aggiornate le dipendenze, non passo password o chiavi agli agenti e nelle demo uso solo dati inventati.",
+    },
+    {
+      title: "Lascio traccia",
+      description: "Nei progetti attivi annoto stato, scelte fatte e prossimi passi, così il lavoro riparte senza ricominciare.",
+    },
+  ],
   skills: [
     { area: "Frontend", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Query"] },
     { area: "Backend", items: ["Node.js", "Express.js", "REST API", "JWT + httpOnly cookies", "RBAC"] },
     { area: "Database", items: ["MongoDB", "Mongoose", "PostgreSQL", "Drizzle ORM"] },
     { area: "DevOps", items: ["Docker", "Vercel", "Render", "GitHub Actions", "Git & GitHub"] },
-    { area: "Desktop", items: ["C#", "WPF", "Rust", "egui", "SQLite", "PowerShell"] },
+    { area: "Desktop e mobile", items: ["C#", "WPF", "Rust", "egui", "Tauri", "Electron", "SQLite", "Kotlin", "Jetpack Compose"] },
     { area: "Agenti AI", items: ["Claude Code", "Codex", "Gemini", "Ollama", "Brief e specifiche", "Benchmark dei modelli"] },
   ],
   education: [
@@ -82,7 +117,7 @@ export const profile: Profile = {
       period: "2024 — oggi",
       title: "Sviluppo software, progetti personali",
       description:
-        "Applicazioni web complete e programmi desktop: vetrine per negozi, prenotazioni, gestionali, app in C# e Rust.",
+        "Applicazioni web complete, programmi desktop e un'app Android: vetrine per negozi, prenotazioni, gestionali, app in C# e Rust.",
     },
     {
       period: "2023 — oggi",
@@ -122,7 +157,7 @@ export const profile: Profile = {
       summary: "Programma Windows in Rust per soci, presenze e scadenze, con una demo web a dati inventati.",
       highlights: [
         "App nativa senza server né porte aperte, dati in SQLite",
-        "Import da Excel, esportazione CSV e copia di sicurezza giornaliera",
+        "Import da Excel, esportazione CSV e copia di sicurezza giornaliera e prima di ogni aggiornamento del database",
         "Demo web in React con soci inventati, salvati solo nel browser",
       ],
       stack: ["Rust", "egui", "SQLite", "React", "Vite", "Tailwind"],
@@ -135,7 +170,7 @@ export const profile: Profile = {
       highlights: [
         "Ottimizzazioni reversibili, con punto di ripristino",
         "Rilevamento dell'hardware e controllo dei driver via WMI",
-        "Autotest integrato: 96 controlli superati, 0 errori",
+        "Autotest integrato: 105 controlli superati, 0 errori",
       ],
       stack: ["C#", "WPF", ".NET Framework 4.8", "PowerShell", "WMI"],
     },
@@ -168,9 +203,9 @@ export const profile: Profile = {
       highlights: [
         "Autenticazione JWT con cookie httpOnly e controllo accessi per ruolo (RBAC)",
         "Hardening API: helmet, rate limiting, sanitizzazione input",
-        "Dashboard con grafici Recharts e stato globale con Zustand + React Query",
+        "Sito web e app Android nativa sulle stesse API, 243 test sul backend",
       ],
-      stack: ["React", "Vite", "Tailwind", "Zustand", "React Query", "Node.js", "Express", "MongoDB"],
+      stack: ["React", "Vite", "Tailwind", "React Query", "Node.js", "Express", "MongoDB", "Kotlin"],
       repoUrl: "https://github.com/DenisNec52/warehouse-manager",
       repoPrivate: true,
       liveUrl: "https://warehouse-manager-ruby.vercel.app",
@@ -179,18 +214,52 @@ export const profile: Profile = {
     {
       slug: "gestione-spese",
       name: "Gestione Spese Personali",
-      summary: "Entrate e uscite con grafici mensili, spese per categoria e riepilogo per periodo.",
+      summary: "Entrate, uscite, scadenze e investimenti in un solo posto, con import degli estratti conto e lettura degli scontrini.",
       highlights: [
         "Monorepo pnpm con contratto OpenAPI: schemi Zod e hook React Query generati con Orval",
-        "PostgreSQL + Drizzle ORM, importi esatti al centesimo con aggregazioni SQL",
-        "Grafici Recharts caricati in lazy: bundle iniziale ridotto del 63%",
+        "Estratti conto in PDF, CSV ed Excel letti nel browser, senza mandare il file al server",
+        "Accesso con codice a due fattori o impronta e oltre 640 controlli automatici",
       ],
-      stack: ["React", "TypeScript", "React Query", "Tailwind", "Express 5", "PostgreSQL", "Drizzle", "OpenAPI", "Docker"],
+      stack: ["React", "TypeScript", "React Query", "Tailwind", "Express 5", "MongoDB", "OpenAPI"],
       repoUrl: "https://github.com/DenisNec52/money-tracker",
       repoPrivate: true,
-      // Link tolto il 16/12/2026: l'app ha dati personali. Quando la modalità demo
-      // (dati finti) è online, mettere qui il link alla demo.
-      // liveUrl: "https://money-tracker-eight-delta.vercel.app",
+      // Solo la demo con dati finti: l'app vera contiene dati personali e non va linkata.
+      liveUrl: "https://money-tracker-demo-gold.vercel.app",
+    },
+    {
+      slug: "foto-visualizer",
+      name: "Foto Visualizer",
+      summary: "App per Windows che sfoglia grandi raccolte di foto, aiuta a scegliere le migliori e prepara i post.",
+      highlights: [
+        "Ricerca per persone, luoghi, qualità e contenuto, con i modelli eseguiti sul PC",
+        "Le foto si sfogliano e si ritoccano senza modificare gli originali",
+        "Esportazione senza GPS né altri metadati",
+      ],
+      stack: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "ONNX Runtime"],
+    },
+    {
+      slug: "quiz-studio",
+      name: "Quiz Studio",
+      summary: "Trasforma documenti e foto degli appunti in una guida di studio e in un quiz con le spiegazioni.",
+      highlights: [
+        "Più servizi AI in parallelo: se uno è al limite, il lavoro passa a un altro",
+        "Legge PDF, DOCX, foto e scansioni; il testo si corregge prima di continuare",
+        "Nessun database: guide e quiz restano nel browser",
+      ],
+      stack: ["React", "TypeScript", "Vite", "Tailwind", "Express 5", "Vercel Functions"],
+      // Niente link: il sito chiede una password.
+    },
+    {
+      slug: "anime-hub",
+      name: "Anime Hub",
+      summary: "Sito per scoprire anime, con i link alle piattaforme ufficiali dove guardarli.",
+      highlights: [
+        "Ricerca con filtri per genere, stagione e anno, calendario delle uscite",
+        "Coda, cache e nuovi tentativi per rispettare i limiti delle API AniList",
+        "JavaScript senza librerie, interfaccia in italiano e inglese",
+      ],
+      stack: ["JavaScript", "GraphQL", "HTML", "CSS"],
+      liveUrl: "https://anime-hub-sigma-hazel.vercel.app",
     },
     {
       slug: "todo-app",
