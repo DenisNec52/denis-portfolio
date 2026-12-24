@@ -24,7 +24,7 @@ Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 
 ## Aspetta Denis
 - Attivare il pannello: passi esatti in README, "Attivarlo" (Atlas, `npm run admin:hash`, variabili su Vercel, nuovo deploy, importazione).
-- Contatti pubblici (email e/o LinkedIn) in `src/data/profile.ts`: oggi la pagina dice "Scrivimi!" ma mancano.
+- Profilo LinkedIn in `src/data/profile.ts` (facoltativo). Email pubblica aggiunta il 24/12 con il suo ok.
 - Moon Nails e sito JDS: aggiungerli solo con il consenso dei titolari.
 
 ## Da sapere
