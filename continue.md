@@ -24,3 +24,6 @@ Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 - Gestione Spese: collegare solo `money-tracker-demo-gold.vercel.app` (dati finti). `money-tracker-demo.vercel.app` **non è nostro**; l'app vera non va collegata.
 - Todo App e Warehouse Pro: `demoPaused` finché i loro server restano sospesi.
 - Flusso: ramo separato → build e test → ok di Denis → ramo di backup → merge in `main`.
+
+## 24/12/2026 sera — sicurezza e dipendenze (unito in main)
+- Dipendenze npm aggiornate (versioni compatibili), audit 0, 14 test, build ok.
