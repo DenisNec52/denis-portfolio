@@ -62,8 +62,8 @@ export const profile: Profile = {
     "Nel 2026 ho aggiunto app desktop in C# e Rust, un'app Android in Kotlin e un metodo di lavoro con agenti AI: scrivo le specifiche, divido i compiti tra modelli cloud e locali, controllo il codice e lo faccio passare dai test.",
   ],
   location: "Torino, Italia",
-  // TODO(Denis): email pubblica e profilo LinkedIn
-  email: undefined,
+  // TODO(Denis): profilo LinkedIn
+  email: "denis.necula7@gmail.com",
   github: "https://github.com/DenisNec52",
   linkedin: undefined,
   methodIntro:

@@ -16,7 +16,7 @@ Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 - Verifiche: build ok, 14 test su 14, 87 controlli in Edge a 390 e 1440 px, anche con testo più grande e tema scuro.
 
 ## Aspetta Denis
-- Contatti pubblici (email e/o LinkedIn) in `src/data/profile.ts`: oggi la pagina dice "Scrivimi!" ma mancano.
+- Profilo LinkedIn in `src/data/profile.ts` (facoltativo). Email pubblica aggiunta il 24/12 con il suo ok.
 - Moon Nails e sito JDS: aggiungerli solo con il consenso dei titolari.
 
 ## Da sapere
