@@ -30,23 +30,23 @@ export default function Sidebar() {
         aria-label={open ? "Chiudi menu" : "Apri menu"}
         aria-expanded={open}
         aria-controls="menu-laterale"
-        className="fixed right-4 top-4 z-50 rounded-lg bg-skin-fill p-2 text-white lg:hidden"
+        className="fixed right-4 top-4 z-50 rounded-md bg-skin-fill p-2 text-white lg:hidden"
       >
         {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </button>
 
       <aside
         id="menu-laterale"
-        className={`fixed inset-y-0 left-0 z-40 flex w-[270px] flex-col items-center justify-center border-r border-bg-soft bg-bg-card transition-[translate,visibility] duration-300 lg:visible lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[270px] flex-col overflow-y-auto border-r border-line bg-bg-card px-4 py-10 transition-[translate,visibility] duration-300 lg:visible lg:translate-x-0 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <Link to="/" onClick={() => setOpen(false)} className="mb-12 text-center text-3xl font-bold text-text-main">
-          <span className="text-skin-text">D</span>enis
+        <Link to="/" onClick={() => setOpen(false)} className="mb-10 px-3 text-xl font-semibold tracking-tight text-text-main">
+          {profile.shortName}
           <span className="mt-1 block text-sm font-normal text-text-soft">{profile.role}</span>
         </Link>
         <nav aria-label="Menu principale">
-          <ul className="space-y-2">
+          <ul className="space-y-1">
             {LINKS.map(({ to, label, icon: Icon, isActive }) => {
               const active = isActive(path, hash);
               return (
@@ -55,8 +55,8 @@ export default function Sidebar() {
                     to={to}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 border-b border-bg-soft px-4 py-2 font-medium transition hover:text-skin-text ${
-                      active ? "text-skin-text" : "text-text-main"
+                    className={`flex items-center gap-3 rounded-md px-3 py-2 font-medium transition hover:text-skin-text ${
+                      active ? "bg-bg-soft text-skin-text" : "text-text-main"
                     }`}
                   >
                     <Icon className="h-5 w-5" /> {label}

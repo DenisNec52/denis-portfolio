@@ -9,7 +9,7 @@ export default function NotFoundPage() {
         <p className="text-6xl font-bold text-skin-text">404</p>
         <h1 className="mt-4 text-3xl font-bold text-text-main">Pagina non trovata</h1>
         <p className="mt-4 text-lg text-text-soft">L'indirizzo non corrisponde a nessuna pagina del portfolio.</p>
-        <Link to="/" className="mt-8 inline-block rounded-full bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90">
+        <Link to="/" className="mt-8 inline-block rounded-md bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90">
           Torna alla home
         </Link>
       </div>

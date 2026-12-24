@@ -37,7 +37,6 @@ export interface Profile {
   name: string;
   shortName: string;
   role: string;
-  roles: string[];
   tagline: string;
   about: string[];
   location: string;
@@ -54,10 +53,9 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Denis Alexandru Necula",
-  shortName: "Denis",
+  shortName: "Denis Necula",
   role: "Full-Stack Developer",
-  roles: ["Full-Stack Developer", "React & TypeScript", "Node.js & Express", "C# e Rust", "Sviluppo con agenti AI"],
-  tagline: "Dalla saldatura di precisione al codice: stessa cura per i dettagli, nuovi strumenti.",
+  tagline: "Sviluppo applicazioni web con React e Node.js e programmi desktop in C# e Rust, con la precisione imparata in officina.",
   about: [
     "Lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
     "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy.",

@@ -20,16 +20,22 @@ export interface ProjectCardData {
 export default function ProjectCard({
   project,
   headingLevel: Heading = "h3",
+  compact = false,
 }: {
   project: ProjectCardData;
   headingLevel?: "h2" | "h3";
+  /** Senza punti chiave: basta il riassunto (home) */
+  compact?: boolean;
 }) {
+  // Lo stack completo sta nella pagina di dettaglio, quando c'è
+  const stack = project.slug ? project.stack.slice(0, 4) : project.stack;
+
   return (
-    <article className="flex flex-col rounded-2xl border-t-4 border-skin bg-bg-card p-6 shadow-sm transition hover:-translate-y-1">
-      {project.period && <p className="mb-1 text-sm text-skin-text">{project.period}</p>}
+    <article className="flex flex-col rounded-lg border border-line bg-bg-card p-6 transition hover:border-skin">
+      {project.period && <p className="mb-1 text-sm text-text-soft">{project.period}</p>}
       <Heading className="text-xl font-semibold text-text-main">{project.name}</Heading>
       <p className="mt-2 text-text-soft">{project.summary}</p>
-      {project.highlights && (
+      {!compact && project.highlights && (
         <ul className="mt-4 space-y-2">
           {project.highlights.map((h) => (
             <li key={h} className="flex gap-2 text-sm text-text-soft">
@@ -40,8 +46,8 @@ export default function ProjectCard({
         </ul>
       )}
       <div className="mt-auto flex flex-wrap gap-2 pt-6">
-        {project.stack.map((tech) => (
-          <span key={tech} className="rounded-full bg-bg-soft px-3 py-1 text-xs text-text-main">
+        {stack.map((tech) => (
+          <span key={tech} className="rounded bg-bg-soft px-3 py-1 text-xs text-text-main">
             {tech}
           </span>
         ))}
@@ -76,7 +82,7 @@ export function ProjectStatus({ project, className = "" }: { project: ProjectCar
   return (
     <p className={`flex flex-wrap items-center gap-2 text-xs text-text-soft ${className}`}>
       {project.demoPaused && (
-        <span className="rounded-full border border-skin px-3 py-1 font-medium text-text-main">Demo in pausa</span>
+        <span className="rounded border border-line px-3 py-1 font-medium text-text-main">Demo in pausa</span>
       )}
       {project.repoPrivate && (
         <span className="inline-flex items-center gap-1">
@@ -92,15 +98,15 @@ export function ProjectLinks({ project, className = "" }: { project: ProjectCard
   const liveUrl = activeLiveUrl(project);
   if (!repoUrl && !liveUrl) return null;
   return (
-    <div className={`flex gap-4 text-skin-text ${className}`}>
+    <div className={`flex gap-4 text-sm font-medium text-skin-text ${className}`}>
       {repoUrl && (
-        <a className="-m-2 p-2" href={repoUrl} target="_blank" rel="noreferrer" aria-label={`Codice di ${project.name}`}>
-          <GithubIcon className="h-5 w-5" />
+        <a className="-m-2 inline-flex items-center gap-1.5 p-2 hover:underline" href={repoUrl} target="_blank" rel="noreferrer" aria-label={`Codice di ${project.name}`}>
+          <GithubIcon className="h-4 w-4" /> Codice
         </a>
       )}
       {liveUrl && (
-        <a className="-m-2 p-2" href={liveUrl} target="_blank" rel="noreferrer" aria-label={`Demo di ${project.name}`}>
-          <ExternalLink className="h-5 w-5" />
+        <a className="-m-2 inline-flex items-center gap-1.5 p-2 hover:underline" href={liveUrl} target="_blank" rel="noreferrer" aria-label={`Demo di ${project.name}`}>
+          <ExternalLink className="h-4 w-4" aria-hidden /> Demo
         </a>
       )}
     </div>
