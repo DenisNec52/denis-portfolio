@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { SKINS } from "../data/skins";
 
-export const SKIN_COLORS = ["#ec1839", "#fa5b0f", "#37b182", "#1854b4", "#f021b2"] as const;
+export const SKIN_COLORS = SKINS.map((s) => s.base);
 
 export type Mode = "light" | "dark";
 
@@ -20,7 +21,7 @@ const STORAGE_KEY = "portfolio-theme";
  *  - the defaults: mode "light", skin SKIN_COLORS[0]
  */
 function getInitialTheme(): ThemeState {
-  const defaultSkin: string = SKIN_COLORS[0];
+  const defaultSkin: string = SKINS[0].base;
 
   // 1. Saved choice wins. Storage access can throw (private mode) and the value can be corrupt JSON.
   try {
@@ -28,7 +29,7 @@ function getInitialTheme(): ThemeState {
     if (raw) {
       const saved = JSON.parse(raw) as Partial<ThemeState>;
       if (saved.mode === "light" || saved.mode === "dark") {
-        const skin = (SKIN_COLORS as readonly string[]).includes(saved.skin ?? "") ? saved.skin! : defaultSkin;
+        const skin = (SKIN_COLORS as string[]).includes(saved.skin ?? "") ? saved.skin! : defaultSkin;
         return { mode: saved.mode, skin };
       }
     }
@@ -47,7 +48,10 @@ export default function useTheme() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme.mode === "dark");
-    root.style.setProperty("--skin-color", theme.skin);
+    const skin = SKINS.find((s) => s.base === theme.skin) ?? SKINS[0];
+    root.style.setProperty("--skin-color", skin.base);
+    root.style.setProperty("--skin-text", skin[theme.mode]);
+    root.style.setProperty("--skin-fill", skin.fill);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(theme));
     } catch {

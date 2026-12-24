@@ -12,7 +12,7 @@ function CompactEntry({ entry }: { entry: JourneyEntry }) {
       <div className="min-w-0 flex-1">
         <p className="font-medium text-text-main">
           {entry.name}
-          <span className="ml-2 text-sm font-normal text-skin">{entry.period}</span>
+          <span className="ml-2 text-sm font-normal text-skin-text">{entry.period}</span>
         </p>
         <p className="text-sm text-text-soft">{entry.summary}</p>
       </div>
@@ -48,9 +48,9 @@ function Phase({ phase }: { phase: JourneyPhase }) {
       <span
         className={`absolute -left-[33px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-skin ${milestone ? "ring-4 ring-skin/30" : ""}`}
       />
-      <p className="text-sm text-skin">{phase.period}</p>
+      <p className="text-sm text-skin-text">{phase.period}</p>
       <h2 id={`${phase.id}-title`} className="mt-1 flex items-center gap-2 text-2xl font-semibold text-text-main">
-        {milestone && <Award className="h-6 w-6 text-skin" aria-hidden />}
+        {milestone && <Award className="h-6 w-6 text-skin-text" aria-hidden />}
         {phase.title}
       </h2>
       {phase.context && (
@@ -82,7 +82,7 @@ export default function Journey() {
   return (
     <div className="min-h-screen px-6 py-16 md:px-12">
       <div className="mx-auto max-w-5xl">
-        <Link to="/progetti" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-skin hover:underline">
+        <Link to="/progetti" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-skin-text hover:underline">
           <ArrowLeft className="h-4 w-4" /> Torna ai progetti
         </Link>
         <SectionTitle as="h1">Il mio percorso</SectionTitle>

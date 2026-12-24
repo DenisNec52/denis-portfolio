@@ -46,10 +46,10 @@ export default function ProjectDetailPage() {
   return (
     <article className="min-h-screen px-6 py-16 md:px-12">
       <div className="mx-auto max-w-5xl">
-        <Link to="/progetti" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-skin hover:underline">
+        <Link to="/progetti" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-skin-text hover:underline">
           <ArrowLeft className="h-4 w-4" /> Tutti i progetti
         </Link>
-        <p className="mb-2 text-sm text-skin">{detail.period}</p>
+        <p className="mb-2 text-sm text-skin-text">{detail.period}</p>
         <SectionTitle as="h1">{project.name}</SectionTitle>
         <p className="-mt-6 max-w-3xl text-xl text-text-main">{project.summary}</p>
 
@@ -62,7 +62,7 @@ export default function ProjectDetailPage() {
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-skin px-6 py-3 font-medium text-white transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90"
               >
                 <ExternalLink className="h-5 w-5" /> Demo live
               </a>
@@ -72,7 +72,7 @@ export default function ProjectDetailPage() {
                 href={repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-skin px-6 py-3 font-medium text-skin transition hover:bg-skin hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-skin px-6 py-3 font-medium text-skin-text transition hover:bg-skin-fill hover:text-white"
               >
                 <GithubIcon className="h-5 w-5" /> Codice su GitHub
               </a>
@@ -96,7 +96,7 @@ export default function ProjectDetailPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {detail.stack.map((group) => (
               <div key={group.area} className="rounded-2xl bg-bg-card p-6 shadow-sm">
-                <h3 className="mb-4 font-semibold text-skin">{group.area}</h3>
+                <h3 className="mb-4 font-semibold text-skin-text">{group.area}</h3>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span key={item} className="rounded-full bg-bg-soft px-3 py-1 text-sm text-text-main">
@@ -124,7 +124,7 @@ export default function ProjectDetailPage() {
                 <span className="block text-sm text-text-soft">Altro progetto</span>
                 <span className="font-semibold text-text-main">{p.name}</span>
               </span>
-              <ArrowRight className="h-5 w-5 shrink-0 text-skin" />
+              <ArrowRight className="h-5 w-5 shrink-0 text-skin-text" />
             </Link>
           ))}
         </nav>

@@ -25,14 +25,14 @@ export default function Projects({ variant }: { variant: "home" | "page" }) {
           {isHome && (
             <Link
               to="/progetti"
-              className="rounded-full border-2 border-skin px-6 py-3 font-medium text-skin transition hover:bg-skin hover:text-white"
+              className="rounded-full border-2 border-skin px-6 py-3 font-medium text-skin-text transition hover:bg-skin-fill hover:text-white"
             >
               Tutti i progetti
             </Link>
           )}
           <Link
             to="/percorso"
-            className="inline-flex items-center gap-2 rounded-full bg-skin px-6 py-3 font-medium text-white transition hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-full bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90"
           >
             Vedi tutto il mio percorso <ArrowRight className="h-5 w-5" />
           </Link>

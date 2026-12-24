@@ -6,13 +6,13 @@ function Timeline({ title, icon: Icon, items }: { title: string; icon: LucideIco
   return (
     <div>
       <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-text-main">
-        <Icon className="h-5 w-5 text-skin" aria-hidden /> {title}
+        <Icon className="h-5 w-5 text-skin-text" aria-hidden /> {title}
       </h2>
       <div className="border-l-2 border-skin pl-6">
         {items.map((item) => (
           <div key={item.title} className="relative mb-8 last:mb-0">
             <span className="absolute -left-[33px] top-1 h-4 w-4 rounded-full bg-skin" />
-            <p className="text-sm text-skin">{item.period}</p>
+            <p className="text-sm text-skin-text">{item.period}</p>
             <h3 className="mt-1 font-semibold text-text-main">{item.title}</h3>
             <p className="mt-1 text-text-soft">{item.description}</p>
           </div>
@@ -33,13 +33,13 @@ export default function About() {
           </p>
         ))}
         <p className="mt-6 flex items-center gap-2 text-text-soft">
-          <MapPin className="h-5 w-5 text-skin" /> {profile.location}
+          <MapPin className="h-5 w-5 text-skin-text" /> {profile.location}
         </p>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {profile.skills.map((group) => (
             <div key={group.area} className="rounded-2xl bg-bg-card p-6 shadow-sm">
-              <h2 className="mb-4 font-semibold text-skin">{group.area}</h2>
+              <h2 className="mb-4 font-semibold text-skin-text">{group.area}</h2>
               <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <span key={item} className="rounded-full bg-bg-soft px-3 py-1 text-sm text-text-main">

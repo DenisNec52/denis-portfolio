@@ -26,7 +26,7 @@ export default function ProjectCard({
 }) {
   return (
     <article className="flex flex-col rounded-2xl border-t-4 border-skin bg-bg-card p-6 shadow-sm transition hover:-translate-y-1">
-      {project.period && <p className="mb-1 text-sm text-skin">{project.period}</p>}
+      {project.period && <p className="mb-1 text-sm text-skin-text">{project.period}</p>}
       <Heading className="text-xl font-semibold text-text-main">{project.name}</Heading>
       <p className="mt-2 text-text-soft">{project.summary}</p>
       {project.highlights && (
@@ -53,7 +53,7 @@ export default function ProjectCard({
           {project.slug && (
             <Link
               to={`/progetti/${project.slug}`}
-              className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-skin hover:underline"
+              className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-skin-text hover:underline"
               aria-label={`Dettagli di ${project.name}`}
             >
               Dettagli <ArrowRight className="h-4 w-4" />
@@ -92,7 +92,7 @@ export function ProjectLinks({ project, className = "" }: { project: ProjectCard
   const liveUrl = activeLiveUrl(project);
   if (!repoUrl && !liveUrl) return null;
   return (
-    <div className={`flex gap-4 text-skin ${className}`}>
+    <div className={`flex gap-4 text-skin-text ${className}`}>
       {repoUrl && (
         <a className="-m-2 p-2" href={repoUrl} target="_blank" rel="noreferrer" aria-label={`Codice di ${project.name}`}>
           <GithubIcon className="h-5 w-5" />

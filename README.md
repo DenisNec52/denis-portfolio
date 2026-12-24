@@ -42,6 +42,7 @@ Testi e progetti si modificano solo in `src/data/`: nessun componente da toccare
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # build di produzione in dist/
+npm test          # contrasto dei cinque colori, in chiaro e scuro (Node 23.6 o più recente)
 ```
 
 ## Nota sui link al codice
