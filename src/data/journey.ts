@@ -133,11 +133,10 @@ export const journey: JourneyPhase[] = [
         kind: "card",
         name: "YTGrabber",
         period: "ago 2026",
-        summary: "Programma per PC che scarica video e audio dai siti supportati da yt-dlp. La pagina web è solo l'interfaccia: serve l'app aperta sul computer.",
+        summary: "Programma per PC che scarica video e audio dai siti supportati da yt-dlp.",
         highlights: [
           "Backend FastAPI che usa yt-dlp e ffmpeg",
           "Versione desktop con pywebview",
-          "Interfaccia web su Vercel; dal telefono un server su Render fa da ponte verso il PC",
         ],
         stack: ["Python", "FastAPI", "yt-dlp", "Docker"],
         repoUrl: "https://github.com/DenisNec52/Youtube-downloader",
