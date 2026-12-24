@@ -1,67 +1,59 @@
 import { useEffect, useState } from "react";
-import { SKINS } from "../data/skins";
-
-export const SKIN_COLORS = SKINS.map((s) => s.base);
-
-export type Mode = "light" | "dark";
-
-export interface ThemeState {
-  mode: Mode;
-  skin: string;
-}
+import { PALETTES } from "../data/palettes";
+import { DEFAULTS, FONT_SIZE, parseSettings, themeVars, type ThemeSettings } from "../lib/theme";
 
 const STORAGE_KEY = "portfolio-theme";
+// Variabili già calcolate, lette da public/theme-init.js prima del primo disegno della pagina
+const VARS_KEY = "portfolio-theme-vars";
 
-/**
- * Decides the theme on first load.
- * Available inputs:
- *  - a previously saved choice: localStorage.getItem(STORAGE_KEY) -> JSON string of ThemeState, or null
- *    (access can throw in private mode / blocked storage)
- *  - the OS preference: window.matchMedia("(prefers-color-scheme: dark)").matches
- *  - the defaults: mode "light", skin SKIN_COLORS[0]
- */
-function getInitialTheme(): ThemeState {
-  const defaultSkin: string = SKINS[0].base;
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-  // 1. Saved choice wins. Storage access can throw (private mode) and the value can be corrupt JSON.
+function load(): ThemeSettings {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const saved = JSON.parse(raw) as Partial<ThemeState>;
-      if (saved.mode === "light" || saved.mode === "dark") {
-        const skin = (SKIN_COLORS as string[]).includes(saved.skin ?? "") ? saved.skin! : defaultSkin;
-        return { mode: saved.mode, skin };
-      }
-    }
+    return parseSettings(localStorage.getItem(STORAGE_KEY));
   } catch {
-    // fall through to OS preference
+    return DEFAULTS; // memoria del browser bloccata
   }
+}
 
-  // 2. Nothing valid saved: the OS knows light/dark, not the accent color.
-  const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
-  return { mode: prefersDark ? "dark" : "light", skin: defaultSkin };
+function save(settings: ThemeSettings, vars: object) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    localStorage.setItem(VARS_KEY, JSON.stringify(vars));
+  } catch {
+    // memoria non disponibile: le scelte valgono solo per questa visita
+  }
 }
 
 export default function useTheme() {
-  const [theme, setTheme] = useState<ThemeState>(getInitialTheme);
+  const [settings, setSettings] = useState<ThemeSettings>(load);
+  const [systemDark, setSystemDark] = useState(darkQuery.matches);
 
   useEffect(() => {
+    const onChange = () => setSystemDark(darkQuery.matches);
+    darkQuery.addEventListener("change", onChange);
+    return () => darkQuery.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const palette = PALETTES.find((p) => p.id === settings.palette) ?? PALETTES[0];
+    const vars = {
+      light: themeVars(palette, "light", settings.accent),
+      dark: themeVars(palette, "dark", settings.accent),
+      fontSize: FONT_SIZE[settings.textSize],
+    };
+    const dark = settings.mode === "auto" ? systemDark : settings.mode === "dark";
     const root = document.documentElement;
-    root.classList.toggle("dark", theme.mode === "dark");
-    const skin = SKINS.find((s) => s.base === theme.skin) ?? SKINS[0];
-    root.style.setProperty("--skin-color", skin.base);
-    root.style.setProperty("--skin-text", skin[theme.mode]);
-    root.style.setProperty("--skin-fill", skin.fill);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(theme));
-    } catch {
-      // storage unavailable: theme still works for this visit
-    }
-  }, [theme]);
+    root.classList.toggle("dark", dark);
+    root.classList.toggle("reduce-motion", settings.reduceMotion);
+    root.style.fontSize = vars.fontSize;
+    for (const [name, value] of Object.entries(vars[dark ? "dark" : "light"])) root.style.setProperty(name, value);
+    save(settings, vars);
+  }, [settings, systemDark]);
 
   return {
-    theme,
-    toggleMode: () => setTheme((t) => ({ ...t, mode: t.mode === "dark" ? "light" : "dark" })),
-    setSkin: (skin: string) => setTheme((t) => ({ ...t, skin })),
+    settings,
+    update: (change: Partial<ThemeSettings>) => setSettings((s) => ({ ...s, ...change })),
+    reset: () => setSettings(DEFAULTS),
   };
 }

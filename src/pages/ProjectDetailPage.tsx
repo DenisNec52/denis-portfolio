@@ -49,9 +49,9 @@ export default function ProjectDetailPage() {
         <Link to="/progetti" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-skin-text hover:underline">
           <ArrowLeft className="h-4 w-4" /> Tutti i progetti
         </Link>
-        <p className="mb-2 text-sm text-skin-text">{detail.period}</p>
+        <p className="mb-2 text-sm text-text-soft">{detail.period}</p>
         <SectionTitle as="h1">{project.name}</SectionTitle>
-        <p className="-mt-6 max-w-3xl text-xl text-text-main">{project.summary}</p>
+        <p className="-mt-4 max-w-3xl text-xl text-text-main">{project.summary}</p>
 
         <ProjectStatus project={project} className="mt-6" />
 
@@ -62,7 +62,7 @@ export default function ProjectDetailPage() {
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90"
+                className="inline-flex items-center gap-2 rounded-md bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90"
               >
                 <ExternalLink className="h-5 w-5" /> Demo live
               </a>
@@ -72,7 +72,7 @@ export default function ProjectDetailPage() {
                 href={repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-skin px-6 py-3 font-medium text-skin-text transition hover:bg-skin-fill hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-line bg-bg-card px-6 py-3 font-medium text-text-main transition hover:border-skin"
               >
                 <GithubIcon className="h-5 w-5" /> Codice su GitHub
               </a>
@@ -95,11 +95,11 @@ export default function ProjectDetailPage() {
         <Block title="Stack">
           <div className="grid gap-6 md:grid-cols-2">
             {detail.stack.map((group) => (
-              <div key={group.area} className="rounded-2xl bg-bg-card p-6 shadow-sm">
-                <h3 className="mb-4 font-semibold text-skin-text">{group.area}</h3>
+              <div key={group.area} className="rounded-lg border border-line bg-bg-card p-6">
+                <h3 className="mb-4 font-semibold text-text-main">{group.area}</h3>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <span key={item} className="rounded-full bg-bg-soft px-3 py-1 text-sm text-text-main">
+                    <span key={item} className="rounded bg-bg-soft px-3 py-1 text-sm text-text-main">
                       {item}
                     </span>
                   ))}
@@ -113,12 +113,12 @@ export default function ProjectDetailPage() {
           <Bullets items={detail.learned} />
         </Block>
 
-        <nav aria-label="Altri progetti" className="mt-16 grid gap-4 border-t border-bg-soft pt-8 sm:grid-cols-2">
+        <nav aria-label="Altri progetti" className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
           {others.map((p) => (
             <Link
               key={p.slug}
               to={`/progetti/${p.slug}`}
-              className="flex items-center justify-between gap-4 rounded-2xl bg-bg-card p-5 shadow-sm transition hover:-translate-y-1"
+              className="flex items-center justify-between gap-4 rounded-lg border border-line bg-bg-card p-5 transition hover:border-skin"
             >
               <span>
                 <span className="block text-sm text-text-soft">Altro progetto</span>

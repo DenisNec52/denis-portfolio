@@ -1,35 +1,42 @@
 @import "tailwindcss";
 
-/* Runtime tokens: the style switcher only rewrites --skin-color, dark mode swaps the rest. */
+/* Predefiniti: prima palette di src/data/palettes.ts. Le impostazioni riscrivono queste variabili. */
 :root {
-  --skin-color: #ec1839;
-  --skin-text: #d71634;
-  --skin-fill: #e51737;
-  --bg-main: #f2f2fc;
-  --bg-card: #fdf9ff;
-  --bg-soft: #e8dfec;
-  --text-main: #302e4d;
-  --text-soft: #504e70;
+  --bg-main: #f6f8fa;
+  --bg-card: #ffffff;
+  --bg-soft: #e9edf2;
+  --line: #d5dce5;
+  --text-main: #17202c;
+  --text-soft: #4a5668;
+  --skin-color: #1f4f8f;
+  --skin-text: #1f4f8f;
+  --skin-fill: #1f4f8f;
+  color-scheme: light;
 }
 
 :root.dark {
-  --skin-text: #f1526b;
-  --bg-main: #151515;
-  --bg-card: #222222;
-  --bg-soft: #393939;
-  --text-main: #ffffff;
-  --text-soft: #c9c9c9;
+  --bg-main: #10151c;
+  --bg-card: #171e27;
+  --bg-soft: #242d39;
+  --line: #313c4b;
+  --text-main: #f0f3f7;
+  --text-soft: #b2bdcb;
+  --skin-color: #7eaee8;
+  --skin-text: #7eaee8;
+  --skin-fill: #1f4f8f;
+  color-scheme: dark;
 }
 
 /* `inline` makes utilities reference the live var, so runtime changes apply instantly. */
 @theme inline {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --color-skin: var(--skin-color);
   --color-skin-text: var(--skin-text);
   --color-skin-fill: var(--skin-fill);
   --color-bg-main: var(--bg-main);
   --color-bg-card: var(--bg-card);
   --color-bg-soft: var(--bg-soft);
+  --color-line: var(--line);
   --color-text-main: var(--text-main);
   --color-text-soft: var(--text-soft);
 }
@@ -38,6 +45,23 @@ html {
   scroll-behavior: smooth;
 }
 
+:focus-visible {
+  outline: 2px solid var(--skin-color);
+  outline-offset: 2px;
+}
+
+/* Scelta nelle impostazioni del sito... */
+.reduce-motion {
+  scroll-behavior: auto;
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ...o in quelle del dispositivo */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -53,5 +77,4 @@ html {
 body {
   background: var(--bg-main);
   color: var(--text-main);
-  transition: background-color 0.3s ease;
 }

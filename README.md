@@ -10,13 +10,13 @@ Portfolio personale di **Denis Alexandru Necula**, Full-Stack Developer.
 
 | Percorso | Contenuto |
 |---|---|
-| `/` | Presentazione con ruoli animati |
+| `/` | Presentazione, progetti in evidenza, metodo di lavoro e contatti |
 | `/chi-sono` | Bio, metodo di lavoro, competenze e formazione |
 | `/progetti` | Progetti principali con stack, punti chiave e demo live |
 | `/progetti/:slug` | Dettaglio di un progetto |
 | `/percorso` | Timeline dei progetti, dal bootcamp a oggi |
 
-Tema colore intercambiabile (5 palette) e modalità scura, salvati nel browser.
+Impostazioni salvate nel browser: tema chiaro, scuro o automatico, 5 palette, colore d'accento personalizzato, dimensione del testo e meno animazioni.
 
 ![Progetti](docs/screenshot-progetti.png)
 
@@ -28,10 +28,11 @@ React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · lucide-reac
 
 ```
 src/
-├── data/          contenuti tipizzati: profile.ts, journey.ts, projectDetails.ts
+├── data/          contenuti tipizzati: profile.ts, journey.ts, projectDetails.ts, palettes.ts
 ├── components/    sezioni e card riutilizzabili
 ├── pages/         una pagina per route
-└── hooks/         tema, titolo pagina, ruoli animati
+├── lib/           calcolo dei colori e lettura delle impostazioni
+└── hooks/         tema, titolo pagina
 ```
 
 Testi e progetti si modificano solo in `src/data/`: nessun componente da toccare.
@@ -42,7 +43,7 @@ Testi e progetti si modificano solo in `src/data/`: nessun componente da toccare
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # build di produzione in dist/
-npm test          # contrasto dei cinque colori, in chiaro e scuro (Node 23.6 o più recente)
+npm test          # contrasto delle palette e lettura delle impostazioni (Node 23.6 o più recente)
 ```
 
 ## Nota sui link al codice

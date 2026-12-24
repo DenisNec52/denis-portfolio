@@ -14,7 +14,7 @@ function ContactCard({ icon, label, value, href }: { icon: ReactNode; label: str
       </span>
     </>
   );
-  const cls = "flex items-center gap-4 rounded-2xl bg-bg-card p-6 shadow-sm";
+  const cls = "flex items-center gap-4 rounded-lg border border-line bg-bg-card p-6";
 
   if (!href) return <div className={cls}>{body}</div>;
   return (
@@ -22,7 +22,7 @@ function ContactCard({ icon, label, value, href }: { icon: ReactNode; label: str
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel="noreferrer"
-      className={`${cls} transition hover:-translate-y-1`}
+      className={`${cls} transition hover:border-skin`}
     >
       {body}
     </a>
@@ -33,7 +33,7 @@ const stripProtocol = (url: string) => url.replace(/^https?:\/\//, "");
 
 export default function Contact() {
   return (
-    <section id="contact" className="min-h-screen px-6 py-16 md:px-12">
+    <section id="contact" className="px-6 py-16 md:px-12">
       <div className="mx-auto max-w-5xl">
         <SectionTitle>Contatti</SectionTitle>
         <p className="mb-10 text-lg text-text-soft">Cerco un ruolo come sviluppatore full-stack o frontend. Scrivimi!</p>

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
+import Settings from "./Settings";
 import Sidebar from "./Sidebar";
-import StyleSwitcher from "./StyleSwitcher";
 
 // A ogni cambio pagina: in cima, oppure alla sezione indicata dall'ancora (es. /#contact)
 function ScrollManager() {
@@ -9,7 +9,7 @@ function ScrollManager() {
   const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
-      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" }));
+      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     } else {
       window.scrollTo({ top: 0 });
     }
@@ -28,7 +28,7 @@ export default function Layout() {
         Vai al contenuto
       </a>
       <Sidebar />
-      <StyleSwitcher />
+      <Settings />
       <main id="contenuto" tabIndex={-1} className="outline-none lg:pl-[270px]">
         <Outlet />
       </main>

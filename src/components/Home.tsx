@@ -1,30 +1,19 @@
 import { profile } from "../data/profile";
-import useTypedRoles from "../hooks/useTypedRoles";
 
 export default function Home() {
-  const role = useTypedRoles(profile.roles);
-
   return (
-    <section id="home" className="flex min-h-screen items-center px-6 py-16 md:px-12">
+    <section id="home" className="flex min-h-[70vh] items-center px-6 py-24 md:px-12">
       <div className="mx-auto w-full max-w-5xl">
-        <h1 className="text-4xl font-bold text-text-main md:text-6xl">
-          Ciao, sono <span className="text-skin-text">{profile.name}</span>
-        </h1>
-        <p className="mt-6 h-10 text-2xl font-semibold text-text-main md:text-3xl">
-          <span className="sr-only">{profile.roles.join(", ")}</span>
-          <span aria-hidden="true">
-            {role}
-            <span className="animate-pulse text-skin-text">|</span>
-          </span>
-        </p>
-        <p className="mt-6 max-w-2xl text-lg text-text-soft">{profile.tagline}</p>
+        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-text-main md:text-6xl">{profile.name}</h1>
+        <p className="mt-4 text-xl font-medium text-skin-text md:text-2xl">{profile.role}</p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-soft">{profile.tagline}</p>
         <div className="mt-10 flex flex-wrap gap-4">
-          <a href="#portfolio" className="rounded-full bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90">
+          <a href="#portfolio" className="rounded-md bg-skin-fill px-6 py-3 font-medium text-white transition hover:brightness-90">
             Vedi i progetti
           </a>
           <a
             href="#contact"
-            className="rounded-full border-2 border-skin px-6 py-3 font-medium text-skin-text transition hover:bg-skin-fill hover:text-white"
+            className="rounded-md border border-line bg-bg-card px-6 py-3 font-medium text-text-main transition hover:border-skin"
           >
             Contattami
           </a>
