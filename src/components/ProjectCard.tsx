@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, Lock } from "lucide-react";
 import { Link } from "react-router";
 import { GithubIcon } from "./BrandIcons";
 
@@ -8,18 +8,26 @@ export interface ProjectCardData {
   highlights?: string[];
   stack: string[];
   repoUrl?: string;
+  repoPrivate?: boolean;
   liveUrl?: string;
+  demoPaused?: boolean;
   period?: string;
   /** Se presente, la card porta alla pagina di dettaglio /progetti/:slug */
   slug?: string;
 }
 
 // Card condivisa tra home, /progetti e /percorso
-export default function ProjectCard({ project }: { project: ProjectCardData }) {
+export default function ProjectCard({
+  project,
+  headingLevel: Heading = "h3",
+}: {
+  project: ProjectCardData;
+  headingLevel?: "h2" | "h3";
+}) {
   return (
     <article className="flex flex-col rounded-2xl border-t-4 border-skin bg-bg-card p-6 shadow-sm transition hover:-translate-y-1">
-      {project.period && <p className="mb-1 text-sm text-skin">{project.period}</p>}
-      <h3 className="text-xl font-semibold text-text-main">{project.name}</h3>
+      {project.period && <p className="mb-1 text-sm text-skin-text">{project.period}</p>}
+      <Heading className="text-xl font-semibold text-text-main">{project.name}</Heading>
       <p className="mt-2 text-text-soft">{project.summary}</p>
       {project.highlights && (
         <ul className="mt-4 space-y-2">
@@ -38,13 +46,14 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
           </span>
         ))}
       </div>
-      {(project.slug || project.repoUrl || project.liveUrl) && (
+      <ProjectStatus project={project} className="mt-4" />
+      {(project.slug || publicRepoUrl(project) || activeLiveUrl(project)) && (
         <div className="mt-4 flex items-center justify-between gap-4">
           <ProjectLinks project={project} />
           {project.slug && (
             <Link
               to={`/progetti/${project.slug}`}
-              className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-skin hover:underline"
+              className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-skin-text hover:underline"
               aria-label={`Dettagli di ${project.name}`}
             >
               Dettagli <ArrowRight className="h-4 w-4" />
@@ -56,17 +65,41 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
   );
 }
 
-export function ProjectLinks({ project, className = "" }: { project: ProjectCardData; className?: string }) {
-  if (!project.repoUrl && !project.liveUrl) return null;
+/** Link al codice solo se il repo è pubblico. */
+export const publicRepoUrl = (p: ProjectCardData) => (p.repoPrivate ? undefined : p.repoUrl);
+/** Link alla demo solo se il server è acceso. */
+export const activeLiveUrl = (p: ProjectCardData) => (p.demoPaused ? undefined : p.liveUrl);
+
+/** Diciture al posto dei link non disponibili. */
+export function ProjectStatus({ project, className = "" }: { project: ProjectCardData; className?: string }) {
+  if (!project.repoPrivate && !project.demoPaused) return null;
   return (
-    <div className={`flex gap-4 text-skin ${className}`}>
-      {project.repoUrl && (
-        <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`Codice di ${project.name}`}>
+    <p className={`flex flex-wrap items-center gap-2 text-xs text-text-soft ${className}`}>
+      {project.demoPaused && (
+        <span className="rounded-full border border-skin px-3 py-1 font-medium text-text-main">Demo in pausa</span>
+      )}
+      {project.repoPrivate && (
+        <span className="inline-flex items-center gap-1">
+          <Lock className="h-3.5 w-3.5" aria-hidden /> Codice privato, disponibile su richiesta
+        </span>
+      )}
+    </p>
+  );
+}
+
+export function ProjectLinks({ project, className = "" }: { project: ProjectCardData; className?: string }) {
+  const repoUrl = publicRepoUrl(project);
+  const liveUrl = activeLiveUrl(project);
+  if (!repoUrl && !liveUrl) return null;
+  return (
+    <div className={`flex gap-4 text-skin-text ${className}`}>
+      {repoUrl && (
+        <a className="-m-2 p-2" href={repoUrl} target="_blank" rel="noreferrer" aria-label={`Codice di ${project.name}`}>
           <GithubIcon className="h-5 w-5" />
         </a>
       )}
-      {project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Demo di ${project.name}`}>
+      {liveUrl && (
+        <a className="-m-2 p-2" href={liveUrl} target="_blank" rel="noreferrer" aria-label={`Demo di ${project.name}`}>
           <ExternalLink className="h-5 w-5" />
         </a>
       )}

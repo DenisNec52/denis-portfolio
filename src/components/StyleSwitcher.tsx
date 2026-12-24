@@ -8,14 +8,17 @@ export default function StyleSwitcher() {
 
   const btn = "flex h-10 w-10 items-center justify-center rounded-full bg-bg-card text-text-main shadow-md";
 
+  // Su mobile sta in cima alla pagina e scorre via, così non copre il testo
   return (
-    <div className="fixed right-4 top-20 z-30 flex flex-col items-end gap-2 lg:top-6">
-      <button onClick={() => setOpen((o) => !o)} aria-label="Colori tema" aria-expanded={open} className={btn}>
-        <Palette className="h-5 w-5" />
-      </button>
-      <button onClick={toggleMode} aria-label={theme.mode === "dark" ? "Tema chiaro" : "Tema scuro"} className={btn}>
-        {theme.mode === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-      </button>
+    <div className="absolute right-16 top-4 z-30 flex flex-col items-end gap-2 lg:fixed lg:right-4 lg:top-6">
+      <div className="flex flex-row-reverse gap-2 lg:flex-col">
+        <button onClick={() => setOpen((o) => !o)} aria-label="Colori tema" aria-expanded={open} className={btn}>
+          <Palette className="h-5 w-5" />
+        </button>
+        <button onClick={toggleMode} aria-label={theme.mode === "dark" ? "Tema chiaro" : "Tema scuro"} className={btn}>
+          {theme.mode === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        </button>
+      </div>
       {open && (
         <div className="flex gap-2 rounded-xl bg-bg-card p-3 shadow-md">
           {SKIN_COLORS.map((color) => (

@@ -1,5 +1,5 @@
 import { FolderGit2, Home, Mail, Menu, Route, User, X, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { profile } from "../data/profile";
 
@@ -16,23 +16,33 @@ export default function Sidebar() {
   const { pathname, hash } = useLocation();
   const path = pathname.replace(/(.)\/$/, "$1");
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <>
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Chiudi menu" : "Apri menu"}
-        className="fixed right-4 top-4 z-50 rounded-lg bg-skin p-2 text-white lg:hidden"
+        aria-expanded={open}
+        aria-controls="menu-laterale"
+        className="fixed right-4 top-4 z-50 rounded-lg bg-skin-fill p-2 text-white lg:hidden"
       >
         {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </button>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[270px] flex-col items-center justify-center border-r border-bg-soft bg-bg-card transition-transform duration-300 lg:translate-x-0 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        id="menu-laterale"
+        className={`fixed inset-y-0 left-0 z-40 flex w-[270px] flex-col items-center justify-center border-r border-bg-soft bg-bg-card transition-[translate,visibility] duration-300 lg:visible lg:translate-x-0 ${
+          open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
         <Link to="/" onClick={() => setOpen(false)} className="mb-12 text-center text-3xl font-bold text-text-main">
-          <span className="text-skin">D</span>enis
+          <span className="text-skin-text">D</span>enis
           <span className="mt-1 block text-sm font-normal text-text-soft">{profile.role}</span>
         </Link>
         <nav aria-label="Menu principale">
@@ -45,8 +55,8 @@ export default function Sidebar() {
                     to={to}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 border-b border-bg-soft px-4 py-2 font-medium transition hover:text-skin ${
-                      active ? "text-skin" : "text-text-main"
+                    className={`flex items-center gap-3 border-b border-bg-soft px-4 py-2 font-medium transition hover:text-skin-text ${
+                      active ? "text-skin-text" : "text-text-main"
                     }`}
                   >
                     <Icon className="h-5 w-5" /> {label}

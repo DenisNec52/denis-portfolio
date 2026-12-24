@@ -7,7 +7,7 @@ import SectionTitle from "./SectionTitle";
 function ContactCard({ icon, label, value, href }: { icon: ReactNode; label: string; value: string; href?: string }) {
   const body = (
     <>
-      <span className="text-skin">{icon}</span>
+      <span className="text-skin-text">{icon}</span>
       <span>
         <span className="block text-sm text-text-soft">{label}</span>
         <span className="block break-all font-medium text-text-main">{value}</span>

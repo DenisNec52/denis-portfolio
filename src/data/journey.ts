@@ -11,7 +11,9 @@ export interface JourneyEntry {
   kind: "card" | "compact";
   highlights?: string[];
   repoUrl?: string;
+  repoPrivate?: boolean;
   liveUrl?: string;
+  demoPaused?: boolean;
   /** Pagina di dettaglio /progetti/:slug, solo per i progetti in evidenza */
   slug?: string;
 }
@@ -131,16 +133,15 @@ export const journey: JourneyPhase[] = [
         kind: "card",
         name: "YTGrabber",
         period: "ago 2026",
-        summary: "Download di video e audio dai siti supportati da yt-dlp, come app web o desktop.",
+        summary: "Programma per PC che scarica video e audio dai siti supportati da yt-dlp.",
         highlights: [
           "Backend FastAPI che usa yt-dlp e ffmpeg",
           "Versione desktop con pywebview",
-          "Deploy con Docker su Render e frontend su Vercel",
         ],
         stack: ["Python", "FastAPI", "yt-dlp", "Docker"],
-        // Repo privato per ora: togli il commento quando torna pubblico.
-        // repoUrl: "https://github.com/DenisNec52/Youtube-downloader",
-        // liveUrl: "https://youtube-downloader-snowy-omega.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
+        repoUrl: "https://github.com/DenisNec52/Youtube-downloader",
+        repoPrivate: true,
+        // Niente link alla pagina Vercel: senza l'app sul PC non fa nulla.
       },
       fromProfile("Gestione Spese Personali", "set 2026"),
       fromProfile("Vetrine di quartiere", "ott 2026 — oggi"),

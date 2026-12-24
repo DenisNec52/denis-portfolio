@@ -3,6 +3,8 @@
 /* Runtime tokens: the style switcher only rewrites --skin-color, dark mode swaps the rest. */
 :root {
   --skin-color: #ec1839;
+  --skin-text: #d71634;
+  --skin-fill: #e51737;
   --bg-main: #f2f2fc;
   --bg-card: #fdf9ff;
   --bg-soft: #e8dfec;
@@ -11,6 +13,7 @@
 }
 
 :root.dark {
+  --skin-text: #f1526b;
   --bg-main: #151515;
   --bg-card: #222222;
   --bg-soft: #393939;
@@ -22,6 +25,8 @@
 @theme inline {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --color-skin: var(--skin-color);
+  --color-skin-text: var(--skin-text);
+  --color-skin-fill: var(--skin-fill);
   --color-bg-main: var(--bg-main);
   --color-bg-card: var(--bg-card);
   --color-bg-soft: var(--bg-soft);
@@ -31,6 +36,18 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 body {
