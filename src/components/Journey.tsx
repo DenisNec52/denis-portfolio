@@ -2,6 +2,8 @@ import { ArrowLeft, Award } from "lucide-react";
 import { journey, type JourneyEntry, type JourneyPhase } from "../data/journey";
 import { Link } from "react-router";
 import usePageTitle from "../hooks/usePageTitle";
+import useProjects from "../hooks/useProjects";
+import { journeyWith } from "../lib/projects";
 import ProjectCard, { ProjectLinks, ProjectStatus } from "./ProjectCard";
 import SectionTitle from "./SectionTitle";
 
@@ -40,7 +42,7 @@ function groupByKind(entries: JourneyEntry[]) {
   return groups;
 }
 
-function Phase({ phase }: { phase: JourneyPhase }) {
+function Phase({ phase, pending }: { phase: JourneyPhase; pending: boolean }) {
   const milestone = phase.entries.length === 0;
 
   return (
@@ -62,7 +64,7 @@ function Phase({ phase }: { phase: JourneyPhase }) {
         group.kind === "card" ? (
           <div key={group.entries[0].name} className="mt-6 grid gap-6 md:grid-cols-2">
             {group.entries.map((entry) => (
-              <ProjectCard key={entry.name} project={entry} />
+              <ProjectCard key={entry.name} project={entry} pending={pending && Boolean(entry.slug)} />
             ))}
           </div>
         ) : (
@@ -79,6 +81,8 @@ function Phase({ phase }: { phase: JourneyPhase }) {
 
 export default function Journey() {
   usePageTitle("Percorso");
+  const { projects, pending, fromCms } = useProjects();
+  const phases = fromCms ? journeyWith(journey, projects) : journey;
   return (
     <div className="min-h-screen px-6 py-16 md:px-12">
       <div className="mx-auto max-w-5xl">
@@ -90,8 +94,8 @@ export default function Journey() {
           Tutti i lavori in ordine cronologico, dai primi esercizi del bootcamp ai progetti di oggi.
         </p>
         <div className="border-l border-line pl-6">
-          {journey.map((phase) => (
-            <Phase key={phase.id} phase={phase} />
+          {phases.map((phase) => (
+            <Phase key={phase.id} phase={phase} pending={pending} />
           ))}
         </div>
       </div>

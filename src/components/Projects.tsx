@@ -1,12 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { profile } from "../data/profile";
+import useProjects from "../hooks/useProjects";
 import ProjectCard from "./ProjectCard";
 import SectionTitle from "./SectionTitle";
 
 // Progetti in evidenza: anteprima in home e contenuto della pagina /progetti
 export default function Projects({ variant }: { variant: "home" | "page" }) {
   const isHome = variant === "home";
+  const { projects, pending } = useProjects();
   return (
     <section id="portfolio" className={`px-6 py-16 md:px-12 ${isHome ? "" : "min-h-screen"}`}>
       <div className="mx-auto max-w-5xl">
@@ -16,9 +17,9 @@ export default function Projects({ variant }: { variant: "home" | "page" }) {
             I miei progetti personali più completi. Quelli con il link si provano dal vivo; negli altri trovi stack, funzionalità e cosa ho imparato.
           </p>
         )}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {(isHome ? profile.projects.slice(0, 6) : profile.projects).map((project) => (
-            <ProjectCard key={project.slug} project={project} headingLevel={isHome ? "h3" : "h2"} compact={isHome} />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy={pending}>
+          {(isHome ? projects.slice(0, 6) : projects).map((project) => (
+            <ProjectCard key={project.slug} project={project} headingLevel={isHome ? "h3" : "h2"} compact={isHome} pending={pending} />
           ))}
         </div>
         <div className="mt-12 flex flex-wrap gap-4">

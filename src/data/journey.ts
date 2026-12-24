@@ -1,6 +1,6 @@
 // Il percorso completo, dai primi esercizi ai progetti attuali (pagina /percorso).
 // Come profile.ts, è solo dati: ogni voce descrive ciò che il progetto fa davvero.
-import { profile, type Project } from "./profile";
+import { profile, type Project } from "./profile.ts";
 
 export interface JourneyEntry {
   name: string;

@@ -21,17 +21,23 @@ export default function ProjectCard({
   project,
   headingLevel: Heading = "h3",
   compact = false,
+  pending = false,
 }: {
   project: ProjectCardData;
   headingLevel?: "h2" | "h3";
   /** Senza punti chiave: basta il riassunto (home) */
   compact?: boolean;
+  /** Dati in arrivo: la card occupa il suo spazio ma non mostra testi che potrebbero cambiare */
+  pending?: boolean;
 }) {
   // Lo stack completo sta nella pagina di dettaglio, quando c'è
   const stack = project.slug ? project.stack.slice(0, 4) : project.stack;
 
   return (
-    <article className="flex flex-col rounded-lg border border-line bg-bg-card p-6 transition hover:border-skin">
+    <article
+      inert={pending}
+      className={`flex flex-col rounded-lg border border-line bg-bg-card p-6 transition hover:border-skin ${pending ? "invisible" : ""}`}
+    >
       {project.period && <p className="mb-1 text-sm text-text-soft">{project.period}</p>}
       <Heading className="text-xl font-semibold text-text-main">{project.name}</Heading>
       <p className="mt-2 text-text-soft">{project.summary}</p>

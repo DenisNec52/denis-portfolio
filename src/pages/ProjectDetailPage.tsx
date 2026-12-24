@@ -4,9 +4,8 @@ import { Link, useParams } from "react-router";
 import { GithubIcon } from "../components/BrandIcons";
 import { activeLiveUrl, ProjectStatus, publicRepoUrl } from "../components/ProjectCard";
 import SectionTitle from "../components/SectionTitle";
-import { profile } from "../data/profile";
-import { getProjectDetail } from "../data/projectDetails";
 import usePageTitle from "../hooks/usePageTitle";
+import useProjects from "../hooks/useProjects";
 import NotFoundPage from "./NotFoundPage";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -33,15 +32,24 @@ function Bullets({ items }: { items: string[] }) {
 
 export default function ProjectDetailPage() {
   const { slug = "" } = useParams();
-  const project = profile.projects.find((p) => p.slug === slug);
-  const detail = getProjectDetail(slug);
-  usePageTitle(project?.name);
+  const { projects, pending } = useProjects();
+  const project = projects.find((p) => p.slug === slug);
+  const detail = project?.detail;
+  usePageTitle(pending ? "Progetto" : project?.name);
+
+  if (pending) {
+    return (
+      <div className="min-h-screen" role="status">
+        <span className="sr-only">Caricamento del progetto…</span>
+      </div>
+    );
+  }
 
   if (!project || !detail) return <NotFoundPage />;
 
   const liveUrl = activeLiveUrl(project);
   const repoUrl = publicRepoUrl(project);
-  const others = profile.projects.filter((p) => p.slug !== slug).slice(0, 4);
+  const others = projects.filter((p) => p.slug !== slug).slice(0, 4);
 
   return (
     <article className="min-h-screen px-6 py-16 md:px-12">
@@ -82,7 +90,7 @@ export default function ProjectDetailPage() {
 
         <Block title="Il progetto">
           {detail.intro.map((p) => (
-            <p key={p.slice(0, 24)} className="mb-4 max-w-3xl text-lg text-text-soft">
+            <p key={p} className="mb-4 max-w-3xl text-lg text-text-soft">
               {p}
             </p>
           ))}
