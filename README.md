@@ -11,7 +11,7 @@ Portfolio personale di **Denis Alexandru Necula**, Full-Stack Developer.
 | Percorso | Contenuto |
 |---|---|
 | `/` | Presentazione con ruoli animati |
-| `/chi-sono` | Bio, competenze e formazione |
+| `/chi-sono` | Bio, metodo di lavoro, competenze e formazione |
 | `/progetti` | Progetti principali con stack, punti chiave e demo live |
 | `/progetti/:slug` | Dettaglio di un progetto |
 | `/percorso` | Timeline dei progetti, dal bootcamp a oggi |
