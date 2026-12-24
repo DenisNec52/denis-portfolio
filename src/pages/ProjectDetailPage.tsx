@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { GithubIcon } from "../components/BrandIcons";
+import { activeLiveUrl, ProjectStatus, publicRepoUrl } from "../components/ProjectCard";
 import SectionTitle from "../components/SectionTitle";
 import { profile } from "../data/profile";
 import { getProjectDetail } from "../data/projectDetails";
@@ -38,6 +39,8 @@ export default function ProjectDetailPage() {
 
   if (!project || !detail) return <NotFoundPage />;
 
+  const liveUrl = activeLiveUrl(project);
+  const repoUrl = publicRepoUrl(project);
   const others = profile.projects.filter((p) => p.slug !== slug).slice(0, 4);
 
   return (
@@ -47,14 +50,16 @@ export default function ProjectDetailPage() {
           <ArrowLeft className="h-4 w-4" /> Tutti i progetti
         </Link>
         <p className="mb-2 text-sm text-skin">{detail.period}</p>
-        <SectionTitle>{project.name}</SectionTitle>
+        <SectionTitle as="h1">{project.name}</SectionTitle>
         <p className="-mt-6 max-w-3xl text-xl text-text-main">{project.summary}</p>
 
-        {(project.liveUrl || project.repoUrl) && (
+        <ProjectStatus project={project} className="mt-6" />
+
+        {(liveUrl || repoUrl) && (
           <div className="mt-8 flex flex-wrap gap-4">
-            {project.liveUrl && (
+            {liveUrl && (
               <a
-                href={project.liveUrl}
+                href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-skin px-6 py-3 font-medium text-white transition hover:opacity-90"
@@ -62,9 +67,9 @@ export default function ProjectDetailPage() {
                 <ExternalLink className="h-5 w-5" /> Demo live
               </a>
             )}
-            {project.repoUrl && (
+            {repoUrl && (
               <a
-                href={project.repoUrl}
+                href={repoUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border-2 border-skin px-6 py-3 font-medium text-skin transition hover:bg-skin hover:text-white"

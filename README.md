@@ -46,5 +46,10 @@ npm run build     # build di produzione in dist/
 
 ## Nota sui link al codice
 
-I repository dei progetti sono privati per ora: nelle card resta il link alla demo live.
-Per rimettere il link al codice, togli il commento a `repoUrl` in `src/data/profile.ts` e `src/data/journey.ts`.
+I repository dei progetti sono privati (resta pubblico solo questo): al posto del link compare
+"Codice privato, disponibile su richiesta". Stato dei progetti in `src/data/profile.ts` e `src/data/journey.ts`:
+
+- `repoPrivate: true` — nasconde il link a `repoUrl`; toglilo quando il repo torna pubblico.
+- `demoPaused: true` — il server della demo è spento: compare "Demo in pausa"; toglilo per riattivare `liveUrl`.
+
+L'immagine di anteprima per i social è `public/og.png` (1200×630).

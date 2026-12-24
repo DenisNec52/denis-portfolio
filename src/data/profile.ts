@@ -21,7 +21,11 @@ export interface Project {
   highlights: string[];
   stack: string[];
   repoUrl?: string;
+  /** Repo privato: al posto del link compare "Codice privato". Toglilo quando il repo torna pubblico. */
+  repoPrivate?: boolean;
   liveUrl?: string;
+  /** Server della demo spento: compare "Demo in pausa" al posto del link. Toglilo per riattivarla. */
+  demoPaused?: boolean;
 }
 
 export interface Profile {
@@ -167,9 +171,10 @@ export const profile: Profile = {
         "Dashboard con grafici Recharts e stato globale con Zustand + React Query",
       ],
       stack: ["React", "Vite", "Tailwind", "Zustand", "React Query", "Node.js", "Express", "MongoDB"],
-      // Repo privato per ora: togli il commento quando torna pubblico.
-      // repoUrl: "https://github.com/DenisNec52/warehouse-manager",
-      // liveUrl: "https://warehouse-manager-ruby.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
+      repoUrl: "https://github.com/DenisNec52/warehouse-manager",
+      repoPrivate: true,
+      liveUrl: "https://warehouse-manager-ruby.vercel.app",
+      demoPaused: true, // server sospeso su Render (15/12/2026)
     },
     {
       slug: "gestione-spese",
@@ -181,8 +186,8 @@ export const profile: Profile = {
         "Grafici Recharts caricati in lazy: bundle iniziale ridotto del 63%",
       ],
       stack: ["React", "TypeScript", "React Query", "Tailwind", "Express 5", "PostgreSQL", "Drizzle", "OpenAPI", "Docker"],
-      // Repo privato per ora: togli il commento quando torna pubblico.
-      // repoUrl: "https://github.com/DenisNec52/money-tracker",
+      repoUrl: "https://github.com/DenisNec52/money-tracker",
+      repoPrivate: true,
       // Link tolto il 16/12/2026: l'app ha dati personali. Quando la modalità demo
       // (dati finti) è online, mettere qui il link alla demo.
       // liveUrl: "https://money-tracker-eight-delta.vercel.app",
@@ -196,9 +201,10 @@ export const profile: Profile = {
         "Password hashate con bcrypt, validazione con express-validator",
       ],
       stack: ["React", "React Bootstrap", "Node.js", "Express", "MongoDB", "JWT"],
-      // Repo privato per ora: togli il commento quando torna pubblico.
-      // repoUrl: "https://github.com/DenisNec52/todo-app",
-      // liveUrl: "https://todo-app-six-rho-53.vercel.app", // server sospeso su Render (15/12/2026): demo su richiesta
+      repoUrl: "https://github.com/DenisNec52/todo-app",
+      repoPrivate: true,
+      liveUrl: "https://todo-app-six-rho-53.vercel.app",
+      demoPaused: true, // server sospeso su Render (15/12/2026)
     },
   ],
 };

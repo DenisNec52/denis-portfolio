@@ -11,8 +11,11 @@ export default function Home() {
           Ciao, sono <span className="text-skin">{profile.name}</span>
         </h1>
         <p className="mt-6 h-10 text-2xl font-semibold text-text-main md:text-3xl">
-          {role}
-          <span className="animate-pulse text-skin">|</span>
+          <span className="sr-only">{profile.roles.join(", ")}</span>
+          <span aria-hidden="true">
+            {role}
+            <span className="animate-pulse text-skin">|</span>
+          </span>
         </p>
         <p className="mt-6 max-w-2xl text-lg text-text-soft">{profile.tagline}</p>
         <div className="mt-10 flex flex-wrap gap-4">
