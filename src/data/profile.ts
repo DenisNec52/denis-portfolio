@@ -127,6 +127,7 @@ export const profile: Profile = {
   projects: [
     {
       slug: "vetrine-di-quartiere",
+      repoUrl: "https://github.com/DenisNec52/vetrine-di-quartiere",
       liveUrl: "https://macelleria-vetrine-web.vercel.app/negozio/macelleria-demo",
       name: "Vetrine di quartiere",
       summary: "Piattaforma multi-negozio per le attività locali: vetrina online, ordini per il ritiro e pannello del negoziante.",
@@ -139,6 +140,7 @@ export const profile: Profile = {
     },
     {
       slug: "prenotazioni",
+      repoUrl: "https://github.com/DenisNec52/prenotazioni-app",
       name: "Prenotazioni",
       summary: "App per prenotare appuntamenti da saloni e barbieri, con agenda e gestione per il titolare.",
       highlights: [
@@ -174,6 +176,7 @@ export const profile: Profile = {
     },
     {
       slug: "pulsedeck",
+      repoUrl: "https://github.com/DenisNec52/pulsedeck",
       name: "PulseDeck",
       summary: "App DJ nativa per Windows con due deck, mixer, effetti e analisi dei brani.",
       highlights: [
