@@ -55,7 +55,7 @@ export interface Profile {
 export const profile: Profile = {
   name: "Denis Alexandru Necula",
   shortName: "Denis Necula",
-  role: "Full-Stack Developer",
+  role: "Junior Full-Stack Developer",
   tagline: "Sviluppo applicazioni web con React e Node.js e programmi desktop in C# e Rust, con la precisione imparata in officina.",
   about: [
     "Dal 2020 lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
