@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, MapPin, type LucideIcon } from "lucide-react";
+import { Briefcase, GraduationCap, Languages, MapPin, type LucideIcon } from "lucide-react";
 import { profile, type TimelineItem } from "../data/profile";
 import Method from "./Method";
 import SectionTitle from "./SectionTitle";
@@ -35,6 +35,9 @@ export default function About() {
         ))}
         <p className="mt-6 flex items-center gap-2 text-text-soft">
           <MapPin className="h-5 w-5 text-skin-text" /> {profile.location}
+        </p>
+        <p className="mt-2 flex items-start gap-2 text-text-soft">
+          <Languages className="mt-0.5 h-5 w-5 shrink-0 text-skin-text" aria-hidden /> {profile.languages.join(" · ")}
         </p>
 
         <Method variant="about" />
