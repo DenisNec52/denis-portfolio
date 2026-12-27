@@ -4,7 +4,7 @@ Aggiornato: 27/12/2026. Sito: https://denis-portfolio-eta.vercel.app (Vercel pub
 Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 
 ## Stato
-- Online: stile sobrio e pannello Impostazioni, sezione "Come lavoro" (home e Chi sono), 12 progetti con dettaglio, percorso aggiornato, demo di Gestione Spese.
+- Online: stile sobrio e pannello Impostazioni, sezione "Come lavoro" (home e Chi sono), 13 progetti con dettaglio, percorso aggiornato, demo di Gestione Spese.
 - Per tornare indietro: `backup/pre-merge-2026-12-24c` (prima del nuovo stile).
 - Build ok, 14 test su 14.
 
@@ -16,8 +16,12 @@ Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 - Verifiche: build ok, 14 test su 14, 87 controlli in Edge a 390 e 1440 px, anche con testo più grande e tema scuro.
 
 ## 27/12/2026 — dati dal CV (unito in main con l'ok di Denis)
-- LinkedIn, esperienza dal 2020 con le aziende, diplomi, lingue; ruolo "Junior Full-Stack Developer" ovunque, anche in `og.png`. Uniti anche i link ai repo pubblici.
+- LinkedIn, esperienza dal 2020 con le aziende, diplomi, lingue. Uniti anche i link ai repo pubblici.
 - Telefono non messo di proposito. Copia precedente: `backup/pre-merge-2026-12-27` (solo homelab).
+
+- Ruolo: resta "Full-Stack Developer" (scelta di Denis: "junior" riguarda solo l'esperienza in azienda).
+- Progetti riordinati, aggiunto Whist segnapunti; nel percorso anche WinForge Browser, Meteo, Videoteca e Mini social. Copia precedente: `backup/pre-merge-2026-12-27b` (solo homelab).
+- Le demo su Render di videoteca, mini-social, helpdesk, quiz-online, blog-markdown, negozio-online e prenota-eventi non rispondono (manca `MONGODB_URI`): collegarle solo quando funzionano.
 
 ## Aspetta Denis
 - Moon Nails e sito JDS: aggiungerli solo con il consenso dei titolari.
