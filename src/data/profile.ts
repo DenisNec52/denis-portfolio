@@ -55,11 +55,11 @@ export interface Profile {
 export const profile: Profile = {
   name: "Denis Alexandru Necula",
   shortName: "Denis Necula",
-  role: "Junior Full-Stack Developer",
+  role: "Full-Stack Developer",
   tagline: "Sviluppo applicazioni web con React e Node.js e programmi desktop in C# e Rust, con la precisione imparata in officina.",
   about: [
     "Dal 2020 lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
-    "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy.",
+    "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy. Seguo tutto il ciclo, dal database alla pubblicazione e agli aggiornamenti.",
     "Nel 2026 ho aggiunto app desktop in C# e Rust, un'app Android in Kotlin e un metodo di lavoro con agenti AI: scrivo le specifiche, divido i compiti tra modelli cloud e locali, controllo il codice e lo faccio passare dai test.",
   ],
   location: "Moncalieri (Torino), Italia",
@@ -175,16 +175,31 @@ export const profile: Profile = {
       liveUrl: "https://prenotazioni-salone.vercel.app",
     },
     {
-      slug: "gestionale-scuola-ballo",
-      name: "Gestionale scuola di ballo",
-      summary: "Programma Windows in Rust per soci, presenze e scadenze, con una demo web a dati inventati.",
+      slug: "gestione-spese",
+      name: "Gestione Spese Personali",
+      summary: "Entrate, uscite, scadenze e investimenti in un solo posto, con import degli estratti conto e lettura degli scontrini.",
       highlights: [
-        "App nativa senza server né porte aperte, dati in SQLite",
-        "Import da Excel, esportazione CSV e copia di sicurezza giornaliera e prima di ogni aggiornamento del database",
-        "Demo web in React con soci inventati, salvati solo nel browser",
+        "Monorepo pnpm con contratto OpenAPI: schemi Zod e hook React Query generati con Orval",
+        "Estratti conto in PDF, CSV ed Excel letti nel browser, senza mandare il file al server",
+        "Accesso con codice a due fattori o impronta e oltre 640 controlli automatici",
       ],
-      stack: ["Rust", "egui", "SQLite", "React", "Vite", "Tailwind"],
-      liveUrl: "https://jds-gestionale-demo.vercel.app",
+      stack: ["React", "TypeScript", "React Query", "Tailwind", "Express 5", "MongoDB", "OpenAPI"],
+      repoUrl: "https://github.com/DenisNec52/money-tracker",
+      repoPrivate: true,
+      // Solo la demo con dati finti: l'app vera contiene dati personali e non va linkata.
+      liveUrl: "https://money-tracker-demo-gold.vercel.app",
+    },
+    {
+      slug: "whist-segnapunti",
+      name: "Whist segnapunti",
+      summary: "Segnapunti per il whist romeno: app Android e webapp con la stessa interfaccia e partite condivise in tempo reale.",
+      highlights: [
+        "Regole scritte una volta in Rust e usate nel browser (WebAssembly), nell'app e nel server",
+        "Numeri scritti a penna riconosciuti sul dispositivo da una piccola rete neurale di 13 KB",
+        "Partita visibile dal vivo sugli altri telefoni tramite WebSocket",
+      ],
+      stack: ["Rust", "WebAssembly", "Axum", "WebSocket", "React", "TypeScript", "Tauri", "Docker"],
+      liveUrl: "https://whist-segnapunti.vercel.app",
     },
     {
       slug: "winforge",
@@ -210,17 +225,6 @@ export const profile: Profile = {
       stack: ["Rust", "egui", "cpal", "Symphonia", "SQLite", "MIDI"],
     },
     {
-      slug: "orchestrazione-agenti-ai",
-      name: "Orchestrazione di agenti AI",
-      summary: "Regole e script per far collaborare modelli cloud e locali sullo stesso lavoro, scegliendo in base ai risultati.",
-      highlights: [
-        "Benchmark con verifica automatica per assegnare i compiti ai modelli",
-        "Modelli locali con Ollama, test e nuovo tentativo automatici",
-        "Controllo dei limiti d'uso e brief in formato fisso",
-      ],
-      stack: ["Node.js", "Claude Code", "Gemini", "Codex", "Ollama"],
-    },
-    {
       slug: "warehouse-pro",
       name: "Warehouse Pro",
       summary: "Gestionale di magazzino full-stack con dashboard, grafici e gestione ruoli.",
@@ -236,19 +240,16 @@ export const profile: Profile = {
       demoPaused: true, // server sospeso su Render (15/12/2026)
     },
     {
-      slug: "gestione-spese",
-      name: "Gestione Spese Personali",
-      summary: "Entrate, uscite, scadenze e investimenti in un solo posto, con import degli estratti conto e lettura degli scontrini.",
+      slug: "gestionale-scuola-ballo",
+      name: "Gestionale scuola di ballo",
+      summary: "Programma Windows in Rust per soci, presenze e scadenze, con una demo web a dati inventati.",
       highlights: [
-        "Monorepo pnpm con contratto OpenAPI: schemi Zod e hook React Query generati con Orval",
-        "Estratti conto in PDF, CSV ed Excel letti nel browser, senza mandare il file al server",
-        "Accesso con codice a due fattori o impronta e oltre 640 controlli automatici",
+        "App nativa senza server né porte aperte, dati in SQLite",
+        "Import da Excel, esportazione CSV e copia di sicurezza giornaliera e prima di ogni aggiornamento del database",
+        "Demo web in React con soci inventati, salvati solo nel browser",
       ],
-      stack: ["React", "TypeScript", "React Query", "Tailwind", "Express 5", "MongoDB", "OpenAPI"],
-      repoUrl: "https://github.com/DenisNec52/money-tracker",
-      repoPrivate: true,
-      // Solo la demo con dati finti: l'app vera contiene dati personali e non va linkata.
-      liveUrl: "https://money-tracker-demo-gold.vercel.app",
+      stack: ["Rust", "egui", "SQLite", "React", "Vite", "Tailwind"],
+      liveUrl: "https://jds-gestionale-demo.vercel.app",
     },
     {
       slug: "foto-visualizer",
@@ -260,6 +261,17 @@ export const profile: Profile = {
         "Esportazione senza GPS né altri metadati",
       ],
       stack: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "ONNX Runtime"],
+    },
+    {
+      slug: "orchestrazione-agenti-ai",
+      name: "Orchestrazione di agenti AI",
+      summary: "Regole e script per far collaborare modelli cloud e locali sullo stesso lavoro, scegliendo in base ai risultati.",
+      highlights: [
+        "Benchmark con verifica automatica per assegnare i compiti ai modelli",
+        "Modelli locali con Ollama, test e nuovo tentativo automatici",
+        "Controllo dei limiti d'uso e brief in formato fisso",
+      ],
+      stack: ["Node.js", "Claude Code", "Gemini", "Codex", "Ollama"],
     },
     {
       slug: "quiz-studio",

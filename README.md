@@ -1,6 +1,6 @@
 # Denis Necula — Portfolio
 
-Portfolio personale di **Denis Alexandru Necula**, Junior Full-Stack Developer.
+Portfolio personale di **Denis Alexandru Necula**, Full-Stack Developer.
 
 **Online:** https://denis-portfolio-eta.vercel.app
 

@@ -94,6 +94,30 @@ export const projectDetails: ProjectDetail[] = [
     ],
   },
   {
+    slug: "whist-segnapunti",
+    period: "Dicembre 2026 — oggi",
+    intro: [
+      "Tiene i punti del whist romeno, da 3 a 6 giocatori. Chi segna usa il telefono; gli altri seguono la partita dal proprio.",
+      "Il motore delle regole è uno solo, in Rust: gira nel browser, nell'app Android e sul server, quindi i conti sono sempre gli stessi.",
+    ],
+    features: [
+      "Stanze condivise con un codice e aggiornate in tempo reale",
+      "Scrittura a penna: se la cifra è dubbia, l'app chiede di riscriverla",
+      "Aggiornamento automatico dell'app Android, con verifica dell'impronta SHA-256",
+      "Dopo un riavvio del server, le stanze vengono ricreate dal telefono di chi segna",
+    ],
+    stack: [
+      { area: "Regole e server", items: ["Rust", "WebAssembly", "Axum", "Tokio"] },
+      { area: "Interfaccia", items: ["React 19", "TypeScript", "Tailwind CSS", "Zustand"] },
+      { area: "App e deploy", items: ["Tauri", "Android", "Docker", "Vercel", "Render"] },
+    ],
+    learned: [
+      "Condividere la stessa logica tra browser, telefono e server",
+      "Addestrare e ridurre una rete neurale abbastanza piccola da stare nell'app",
+      "Distribuire e aggiornare un'app Android fuori dallo store",
+    ],
+  },
+  {
     slug: "winforge",
     period: "Dicembre 2026 — oggi",
     intro: [
