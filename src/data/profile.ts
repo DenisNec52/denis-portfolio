@@ -48,24 +48,24 @@ export interface Profile {
   skills: SkillGroup[];
   education: TimelineItem[];
   experience: TimelineItem[];
+  languages: string[];
   projects: Project[];
 }
 
 export const profile: Profile = {
   name: "Denis Alexandru Necula",
   shortName: "Denis Necula",
-  role: "Full-Stack Developer",
+  role: "Junior Full-Stack Developer",
   tagline: "Sviluppo applicazioni web con React e Node.js e programmi desktop in C# e Rust, con la precisione imparata in officina.",
   about: [
-    "Lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
+    "Dal 2020 lavoro come saldatore e carpentiere, un mestiere fatto di disegni tecnici, collaudi e tolleranze. Porto la stessa precisione nello sviluppo software.",
     "Nel 2024 ho completato il percorso Full-Stack Web Development di Epicode e da allora costruisco applicazioni complete: frontend React tipizzato, API REST con Node.js ed Express, database MongoDB e PostgreSQL, autenticazione sicura e deploy.",
     "Nel 2026 ho aggiunto app desktop in C# e Rust, un'app Android in Kotlin e un metodo di lavoro con agenti AI: scrivo le specifiche, divido i compiti tra modelli cloud e locali, controllo il codice e lo faccio passare dai test.",
   ],
-  location: "Torino, Italia",
-  // TODO(Denis): profilo LinkedIn
+  location: "Moncalieri (Torino), Italia",
   email: "denis.necula7@gmail.com",
   github: "https://github.com/DenisNec52",
-  linkedin: undefined,
+  linkedin: "https://www.linkedin.com/in/denis-necula-0b2690309",
   methodIntro:
     "In officina un pezzo si consegna dopo il collaudo. Con il software faccio lo stesso: prima il disegno, poi il lavoro, poi la verifica.",
   method: [
@@ -104,10 +104,20 @@ export const profile: Profile = {
   ],
   education: [
     {
-      period: "2023 — 2024",
+      period: "ott 2023 — giu 2024",
       title: "Epicode — Full-Stack Web Developer (WDPT0523IT)",
       description:
         "Certificazione conseguita a giugno 2024. HTML, CSS, JavaScript, React, Node.js, Express, MongoDB.",
+    },
+    {
+      period: "2021 — 2022",
+      title: "Galilei Ferrari, Torino — Diploma in Manutenzione e Assistenza Tecnica",
+      description: "Corso serale. Voto 86/100.",
+    },
+    {
+      period: "2017 — 2020",
+      title: "CNOS-FAP Agnelli, Torino — Qualifica di Operatore Meccanico, Saldocarpenteria",
+      description: "Voto 95/100.",
     },
   ],
   experience: [
@@ -118,15 +128,29 @@ export const profile: Profile = {
         "Applicazioni web complete, programmi desktop e un'app Android: vetrine per negozi, prenotazioni, gestionali, app in C# e Rust.",
     },
     {
-      period: "2023 — oggi",
-      title: "Saldatore e carpentiere",
+      period: "mag 2025 — oggi",
+      title: "Masterwatt S.r.l., Pianezza — Saldatore di tubi e carpentiere",
       description:
-        "Riscaldatori elettrici industriali e carpenteria pesante. Saldature a tenuta di pressione, lettura di disegni tecnici, collaudi.",
+        "Riscaldatori elettrici industriali. Saldatura TIG su inox, acciaio al carbonio e leghe di nichel, a tenuta di pressione e con collaudi fino a 316 bar.",
+    },
+    {
+      period: "ago 2023 — mag 2025",
+      title: "Armo S.p.A., None — Saldatore carpentiere",
+      description:
+        "Saldatura a filo continuo e assemblaggio completo di sollevatori per carichi da 500 kg fino a 60 tonnellate.",
+    },
+    {
+      period: "2020 — 2023",
+      title: "Col S.p.A., Trofarello — Saldatore TIG",
+      description:
+        "Componenti inox per interruttori elettrici di media e alta tensione, prove di tenuta in pressione e controllo visivo.",
     },
   ],
+  languages: ["Italiano: madrelingua", "Rumeno: madrelingua", "Inglese: B2 (scrittura B1)"],
   projects: [
     {
       slug: "vetrine-di-quartiere",
+      repoUrl: "https://github.com/DenisNec52/vetrine-di-quartiere",
       liveUrl: "https://macelleria-vetrine-web.vercel.app/negozio/macelleria-demo",
       name: "Vetrine di quartiere",
       summary: "Piattaforma multi-negozio per le attività locali: vetrina online, ordini per il ritiro e pannello del negoziante.",
@@ -139,6 +163,7 @@ export const profile: Profile = {
     },
     {
       slug: "prenotazioni",
+      repoUrl: "https://github.com/DenisNec52/prenotazioni-app",
       name: "Prenotazioni",
       summary: "App per prenotare appuntamenti da saloni e barbieri, con agenda e gestione per il titolare.",
       highlights: [
@@ -174,6 +199,7 @@ export const profile: Profile = {
     },
     {
       slug: "pulsedeck",
+      repoUrl: "https://github.com/DenisNec52/pulsedeck",
       name: "PulseDeck",
       summary: "App DJ nativa per Windows con due deck, mixer, effetti e analisi dei brani.",
       highlights: [

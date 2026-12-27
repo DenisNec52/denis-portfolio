@@ -1,6 +1,6 @@
 # CONTINUE — denis-portfolio
 
-Aggiornato: 24/12/2026. Sito: https://denis-portfolio-eta.vercel.app (Vercel pubblica da solo a ogni push su `main`).
+Aggiornato: 27/12/2026. Sito: https://denis-portfolio-eta.vercel.app (Vercel pubblica da solo a ogni push su `main`).
 Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 
 ## Stato
@@ -15,8 +15,11 @@ Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 - Vecchie scelte salvate: tema e colore restano; il vecchio rosso predefinito diventa il nuovo blu.
 - Verifiche: build ok, 14 test su 14, 87 controlli in Edge a 390 e 1440 px, anche con testo più grande e tema scuro.
 
+## 27/12/2026 — dati dal CV (unito in main con l'ok di Denis)
+- LinkedIn, esperienza dal 2020 con le aziende, diplomi, lingue; ruolo "Junior Full-Stack Developer" ovunque, anche in `og.png`. Uniti anche i link ai repo pubblici.
+- Telefono non messo di proposito. Copia precedente: `backup/pre-merge-2026-12-27` (solo homelab).
+
 ## Aspetta Denis
-- Profilo LinkedIn in `src/data/profile.ts` (facoltativo). Email pubblica aggiunta il 24/12 con il suo ok.
 - Moon Nails e sito JDS: aggiungerli solo con il consenso dei titolari.
 
 ## Da sapere
