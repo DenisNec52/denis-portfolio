@@ -237,7 +237,7 @@ export const profile: Profile = {
       stack: ["React", "Vite", "Tailwind", "React Query", "Node.js", "Express", "MongoDB", "Kotlin"],
       repoUrl: "https://github.com/DenisNec52/warehouse-manager",
       repoPrivate: true,
-      liveUrl: "https://warehouse-manager-ruby.vercel.app",
+      liveUrl: "https://warehouse-pro-demo.onrender.com",
     },
     {
       slug: "gestionale-scuola-ballo",
