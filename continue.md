@@ -23,13 +23,15 @@ Repo **pubblico**: niente dati personali o segreti nei file, questo compreso.
 - Progetti riordinati, aggiunto Whist segnapunti; nel percorso anche WinForge Browser, Meteo, Videoteca e Mini social. Copia precedente: `backup/pre-merge-2026-12-27b` (solo homelab).
 - Le demo su Render di videoteca, mini-social, helpdesk, quiz-online, blog-markdown, negozio-online e prenota-eventi non rispondono (manca `MONGODB_URI`): collegarle solo quando funzionano.
 
+- 28/12: Whist e Meteo sono pubblici su GitHub e collegati.
+
 ## Aspetta Denis
 - Moon Nails e sito JDS: aggiungerli solo con il consenso dei titolari.
 
 ## Da sapere
 - I testi stanno solo in `src/data/`; ogni affermazione va verificata sul codice del progetto.
 - Gestione Spese: collegare solo `money-tracker-demo-gold.vercel.app` (dati finti). `money-tracker-demo.vercel.app` **non è nostro**; l'app vera non va collegata.
-- Todo App e Warehouse Pro: `demoPaused` finché i loro server restano sospesi.
+- Todo App: `demoPaused` finché il server resta sospeso. Warehouse Pro è di nuovo attivo dal 28/12/2026: rimettere `demoPaused` se viene sospeso.
 - Flusso: ramo separato → build e test → ok di Denis → ramo di backup → merge in `main`.
 
 ## 24/12/2026 sera — sicurezza e dipendenze (unito in main)

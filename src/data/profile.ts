@@ -199,6 +199,7 @@ export const profile: Profile = {
         "Partita visibile dal vivo sugli altri telefoni tramite WebSocket",
       ],
       stack: ["Rust", "WebAssembly", "Axum", "WebSocket", "React", "TypeScript", "Tauri", "Docker"],
+      repoUrl: "https://github.com/DenisNec52/whist-segnapunti",
       liveUrl: "https://whist-segnapunti.vercel.app",
     },
     {
@@ -237,7 +238,6 @@ export const profile: Profile = {
       repoUrl: "https://github.com/DenisNec52/warehouse-manager",
       repoPrivate: true,
       liveUrl: "https://warehouse-manager-ruby.vercel.app",
-      demoPaused: true, // server sospeso su Render (15/12/2026)
     },
     {
       slug: "gestionale-scuola-ballo",

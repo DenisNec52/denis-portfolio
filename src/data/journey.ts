@@ -186,7 +186,7 @@ export const journey: JourneyPhase[] = [
       { kind: "compact", name: "Trova negozi", period: "dic 2026", stack: ["Node.js", "OpenStreetMap"], summary: "Cerca le attività senza un sito indicato e prepara una pagina di anteprima" },
       fromProfile("Whist segnapunti", "dic 2026 — oggi"),
       { kind: "compact", name: "WinForge Browser", period: "dic 2026 — oggi", stack: ["Rust"], summary: "Installa e avvia una copia separata di Firefox ufficiale con uBlock Origin, dopo averne verificato firma e impronta" },
-      { kind: "compact", name: "Meteo", period: "dic 2026", stack: ["JavaScript", "Node.js", "SVG"], summary: "Previsioni a 24 ore e 7 giorni con i dati di Open-Meteo, senza librerie", liveUrl: "https://denis-meteo-app.onrender.com" },
+      { kind: "compact", name: "Meteo", period: "dic 2026", stack: ["JavaScript", "Node.js", "SVG"], summary: "Previsioni a 24 ore e 7 giorni con i dati di Open-Meteo, senza librerie", repoUrl: "https://github.com/DenisNec52/meteo-app", liveUrl: "https://denis-meteo-app.onrender.com" },
       { kind: "compact", name: "Videoteca", period: "dic 2026", stack: ["React", "Express 5", "MongoDB"], summary: "Caricamento e streaming di video, con playlist e video privati" },
       { kind: "compact", name: "Mini social", period: "dic 2026", stack: ["React", "Express 5", "MongoDB"], summary: "Post, commenti, persone da seguire, blocchi tra utenti e moderazione" },
       fromProfile("Orchestrazione di agenti AI", "dic 2026 — oggi"),
